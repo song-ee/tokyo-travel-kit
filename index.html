@@ -619,7 +619,7 @@ body.lock{overflow:hidden}
       <div class="dn-figure">
         <span class="dn-kicker" id="dnKicker">여행 전체</span>
         <h3 id="dnTitle">3박 4일 · 2명</h3>
-        <p class="dn-big"><b id="dnBig">134</b><span id="dnUnit">곳 지도 링크</span></p>
+        <p class="dn-big"><b id="dnBig">133</b><span id="dnUnit">곳 지도 링크</span></p>
         <div class="dn-progress" id="dnProgWrap" hidden><i id="dnProg"></i></div>
       </div>
       <dl class="dn-rows" id="dnRows"></dl>
@@ -2228,6 +2228,7 @@ var Kit = (function(){
     if(/츠지한|つじ半/.test(t)) return '🍚';
     if(/MOHEJI|모헤지|몬자/.test(t)) return '🍳';
     if(/N'EX/.test(t)) return '🚄';
+    if(/시부야 → 이케부쿠로|이케부쿠로 → 신주쿠/.test(t)) return '🚉';
     if(/러닝/.test(t)) return '👟';
     if(/OKANOUE/.test(t)) return '🥂';
     if(/신궁|신사/.test(t)) return '⛩️';
