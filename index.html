@@ -102,6 +102,15 @@ button.chip:active{transform:scale(.97)}
 .stat span{display:block;font-size:11px;color:var(--sub);letter-spacing:.06em;margin-top:6px}
 .stat:last-child b{color:var(--blue)}
 
+/* ---------- weather ---------- */
+.wx{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.wx-day{background:rgba(255,255,255,.56);border-radius:18px;padding:13px 13px 12px;
+  box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:4px}
+.wx-day b{font-size:11.5px;font-weight:600;color:var(--sub);letter-spacing:.06em}
+.wx-t{font-size:20px;font-weight:700;line-height:1.15;letter-spacing:-.03em}
+.wx-day em{font-style:normal;font-size:11.5px;color:var(--sub);line-height:1.45}
+@media(max-width:560px){.wx{grid-template-columns:repeat(2,1fr)}}
+
 /* ---------- item rows ---------- */
 .item{background:rgba(255,255,255,.50);border:0;border-radius:20px;padding:15px 16px;margin:10px 0;
   box-shadow:0 12px 26px -28px rgba(22,22,28,.46)}
@@ -628,6 +637,18 @@ body.lock{overflow:hidden}
   </div>
 
   <div class="card">
+    <div class="top"><h3 class="title">🌤 12/24–27 시부야 날씨</h3><span class="pill gray">12/15 예보</span></div>
+    <div class="wx">
+      <div class="wx-day"><b>12/24 목</b><span class="wx-t">1° ~ 7°</span><em>흐림 · 약한 이슬비 46%</em><em>일몰 16:33</em></div>
+      <div class="wx-day"><b>12/25 금</b><span class="wx-t">1° ~ 10°</span><em>비·이슬비 가능 41~60%</em><em>스카이 방풍·우산</em></div>
+      <div class="wx-day"><b>12/26 토</b><span class="wx-t">1° ~ 9°</span><em>대체로 흐림 14~55%</em><em>저녁 5° 이하</em></div>
+      <div class="wx-day"><b>12/27 일</b><span class="wx-t">0° ~ 11°</span><em>대체로 맑음 0~8%</em><em>출국 13:25</em></div>
+    </div>
+    <p class="note">12/25–27은 10일 이후 중기 예보라 출발 전에 달라질 수 있습니다. 12/25 시부야 스카이는 바람이 강한 날이니 방풍·우산을 챙기면 좋습니다.</p>
+    <p class="note">출처: <a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener">&#xF8FF; Weather</a> (12/24) · 12/25–27은 Open-Meteo·AccuWeather 중기 예보</p>
+  </div>
+
+  <div class="card">
     <div class="top"><h3 class="title">✈️ 항공</h3><span class="pill green">예매 완료</span></div>
     <div class="item">
       <div class="top"><h4>12/24(목) · 가는 편</h4><span class="price">09:50 → 12:05</span></div>
@@ -1027,6 +1048,22 @@ body.lock{overflow:hidden}
     <div class="item" data-f="meal">
       <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E3%81%8B%E3%81%8D%E3%81%A0%E9%AE%A8+%E6%B8%8B%E8%B0%B7%E5%BA%97" target="_blank" rel="noopener" title="구글 지도에서 열기">かきだ鮨 渋谷店</a></h4><span class="pill gray">숙소 도보 3분</span></div>
       <p class="meta">시부야 사쿠라스테이지 4F · 스시 오마카세·무한리필 · <b>메모: 점심(12:00/14:00) 추천 · 12/24·25 예약 가능 · 오마카세 ¥12,000(스시 리필) / 당일방문 ¥6,000 · 완전 캐시리스 · 전일 50%/당일 100% 취소료</b></p>
+    </div>
+    <div class="item" data-f="meal">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E3%81%8B%E3%81%8D%E3%81%A0%E9%AE%A8%20%E6%96%B0%E5%AE%BF%E7%B7%8F%E6%9C%AC%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E4%BB%A3%E3%80%85%E6%9C%A82-2-1" target="_blank" rel="noopener" title="구글 지도에서 열기">かきだ鮨 新宿総本店 · Sushi Kakida 신주쿠</a></h4><span class="pill gray">JR 1정거장</span></div>
+      <p class="meta">신주쿠 오다큐 호텔 센추리 서던타워 19F · 오마카세(리필) · 매일 12:00–23:00 (점심 12:00/14:00, 저녁 19:00/21:30) · <b>메모: 시부야에서 JR 1정거장 · TableCheck 실시간 예약 가능 · 카운터 점심 ¥12,000 / 저녁 ¥15,000 (1음료·서비스료 10% 별도)</b></p>
+    </div>
+    <div class="item" data-f="meal">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E3%81%99%E3%81%97%E5%87%A6%20%E5%BF%97%E3%81%92%E3%82%8B%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E8%88%9F%E7%94%BA15" target="_blank" rel="noopener" title="구글 지도에서 열기">すし処 志げる · 스시 도코로 시게루</a></h4><span class="pill gray">빕구르망</span></div>
+      <p class="meta">신주쿠구 후나마치 15 1F (아케보노바시역 A1 1분) · 에도마에 오마카세 · 매일 17:00–23:00 (점심 휴무) · <b>메모: 미슐랭 빕구르망 · ¥8,000–¥9,999 · 전화/대행 예약 필요(최근 예약 누락 후기 주의)</b></p>
+    </div>
+    <div class="item" data-f="meal">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E6%9D%BE%E9%87%8E%E5%AF%BF%E3%81%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E8%B1%8A%E5%B3%B6%E5%8C%BA%E5%8D%97%E9%95%B7%E5%B4%8E2-16-12" target="_blank" rel="noopener" title="구글 지도에서 열기">松野寿し · 마츠노 스시</a></h4><span class="pill gray">8석 · 현금만</span></div>
+      <p class="meta">도시마구 미나미나가사키 2-16-12 (시이나마치역 6분) · 에도마에 오마카세 · 월·화·목·금·토 17:00–21:30 / 일 12:00–13:30, 17:00–21:30 (수 휴무) · <b>메모: 미슐랭 빕구르망 8석 · ¥5,500–¥14,999 · 일본어 전화 예약 전용 · 현금만 가능</b></p>
+    </div>
+    <div class="item" data-f="meal">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E9%AE%A8%20%E4%B8%80%E6%96%B0%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%AF%E5%8C%BA%E8%B5%A4%E5%9D%822-5-6" target="_blank" rel="noopener" title="구글 지도에서 열기">鮨 一新 · Sushi Isshin</a></h4><span class="pill gray">회원 전용</span></div>
+      <p class="meta">미나토구 아카사카 2-5-6 (다메이케산노역 3분) · 초밥 · 평일 17:00–22:00 / 주말 11:30–14:00, 17:00–22:00 · <b>메모: 관동 IT 소프트웨어 건강보험조합 회원 전용 — 일반인 예약 불가</b></p>
     </div>
     <div class="item" data-f="meal">
       <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E5%87%BA%E9%9B%B2%20%E6%96%B0%E5%AE%BF%20%E5%B1%85%E9%85%92%E5%B1%8B%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA" target="_blank" rel="noopener" title="구글 지도에서 열기">出雲 新宿</a></h4><span class="pill gray">4.8</span></div>
@@ -2038,7 +2075,7 @@ body.lock{overflow:hidden}
     ginza:{kicker:'12월 26일 오후', title:'긴자 · 니혼바시', big:nGinza, unit:'곳 지도 링크',
       rows:[['쇼핑','한큐 멘즈 → BEAMS 긴자'],['점심','つじ半 日本橋本店'],['도쿄타워','16:30 · ¥1,500'],['디너','19:30 OKANOUE']], tab:'shopping', go:'쇼핑 동선 보기'},
     food:{kicker:'먹거리', title:'카페 · 식당', big:nFood, unit:'곳 후보',
-      rows:[['식사','15곳'],['모닝세트','8곳'],['카페·베이커리','9곳'],['디저트·케이크','6곳']], tab:'food', go:'카페·식당 열기'},
+      rows:[['식사','19곳'],['모닝세트','8곳'],['카페·베이커리','9곳'],['디저트·케이크','6곳']], tab:'food', go:'카페·식당 열기'},
     check:{kicker:'출발 전', title:'체크리스트', big:'0%', unit:'0 / 0 완료',
       rows:[['시부야 스카이','12/25 15:40 확정'],['선물 홀드','12/20 재확인'],['여권·처방전','출발 전']], tab:'checklist', go:'체크리스트 열기'},
     course:{kicker:'내 일정', title:'코스 진행', big:'0 / 0', unit:'일정 완료',
