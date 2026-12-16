@@ -1149,7 +1149,7 @@ body.lock{overflow:hidden}
       <p class="meta">東池袋1-23-8 · 진한 미소라멘 · 동쪽 출구에서 선샤인시티·애니메이트 가는 길 · <b>메모: 타베로그 3.73 · 12/25 점심 옵션 · 줄 서는 집이라 11:30 이전이 낫습니다</b></p>
     </div>
     <div class="item" data-f="meal">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E3%81%99%E3%81%97%E3%81%96%E3%82%93%E3%81%BE%E3%81%84%20%E6%B1%A0%E8%A2%8B%E6%9D%B1%E5%8F%A3%E5%BA%97" target="_blank" rel="noopener" title="구글 지도에서 열기">すしざんまい 池袋東口店</a></h4><span class="pill gray">11:00–</span></div>
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E3%81%99%E3%81%97%E3%81%96%E3%82%93%E3%81%BE%E3%81%84%20%E6%B1%A0%E8%A2%8B%E6%9D%B1%E5%8F%A3%E5%BA%97" target="_blank" rel="noopener" title="구글 지도에서 열기">すしざんまい 池袋東口店</a></h4><span class="pill gray">11:00~</span></div>
       <p class="meta">南池袋1-27-8 · 세이부 바로 옆·동쪽 출구 도보 3분 · 연중무휴 · 스시·카이센동 · <b>메모: 예약 없이 들르기 좋은 곳 · 12/25 점심 옵션</b></p>
     </div>
     </div>
@@ -2303,6 +2303,7 @@ var Kit = (function(){
     if(/하치코/.test(t)) return '🐕';
     if(/일루미네이션/.test(t)) return '✨';
     if(/안경/.test(t)) return '👓';
+    if(/세이부|西武/.test(t)) return '🛍️';
     if(/BEAMS|PORTER|PARCO|파르코|진난|굿즈|면세|쇼핑/.test(t)) return '🛍️';
     if(/스シ|스시|鮨/.test(t)) return '🍣';
     if(/체크아웃/.test(t)) return '🧳';
