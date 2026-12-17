@@ -559,6 +559,27 @@ body.lock{overflow:hidden}
 .opt-area:first-child{margin-top:10px}
 .opt-area span{margin-left:auto;font-size:10.5px;font-weight:700;color:#6E6E76;background:rgba(27,27,31,.06);border-radius:999px;padding:2px 8px;letter-spacing:0}
 body.opt-open{overflow:hidden}
+
+/* ---------- 총예산 계산 ---------- */
+.bgroup{margin-top:16px}
+.bhead{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;letter-spacing:.05em;color:var(--blue);margin-bottom:2px;flex-wrap:wrap}
+.bhead::after{content:"";flex:1 1 20px;height:1px;background:rgba(27,27,31,.07)}
+.bhead .bnote{font-size:10.5px;font-weight:600;color:var(--sub);letter-spacing:0}
+.bhead .bsub-total{font-size:11px;font-weight:700;color:#4E5A12;background:var(--lime-soft);border-radius:999px;padding:2px 8px;letter-spacing:0;font-variant-numeric:tabular-nums}
+.brow{display:flex;align-items:center;gap:11px;padding:10px 0;cursor:pointer}
+.brow + .brow{box-shadow:inset 0 1px 0 rgba(27,27,31,.055)}
+.brow input{position:absolute;opacity:0;width:0;height:0}
+.brow .bbox{flex:0 0 auto;width:22px;height:22px;border-radius:8px;background:rgba(27,27,31,.08);transition:background .18s}
+.brow input:checked + .bbox{background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232C3608' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.6l5.1 5.1L20 6.9'/%3E%3C/svg%3E") center/13px no-repeat}
+.brow .bt{flex:1;font-size:13.5px;color:var(--ink2);line-height:1.5;letter-spacing:-.008em}
+.brow .amt{font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.brow input:not(:checked) ~ .bt,.brow input:not(:checked) ~ .amt{color:var(--sub)}
+.brow input:not(:checked) ~ .amt{text-decoration:line-through;text-decoration-color:rgba(139,139,147,.55)}
+.brow input:focus-visible + .bbox{outline:2px solid var(--blue);outline-offset:2px}
+.bsum{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:20px;padding:16px 18px 15px;border-radius:20px;background:var(--blue-soft)}
+.bsum .lab{width:100%;font-size:10.5px;font-weight:700;letter-spacing:.22em;color:var(--blue);text-transform:uppercase}
+.bsum .yen{font-size:28px;font-weight:700;letter-spacing:-.025em;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.1}
+.bsum .krw{font-size:13.5px;font-weight:650;color:var(--blue)}
 </style>
 </head>
 <body>
@@ -747,16 +768,37 @@ body.opt-open{overflow:hidden}
     </div>
   </div>
 
-  <div class="card">
-    <h3 class="title">💰 참고 지출</h3>
-    <p class="note" style="margin-top:2px">금액이 확인된 항목만 단순 합산했습니다(쇼핑·식비 제외).</p>
-    <div class="budget" style="margin-top:12px">
-      <div class="row"><span>N'EX 2인 왕복 (¥3,325 × 4)</span><span>¥13,300</span></div>
-      <div class="row"><span>시부야 스카이 성인 2명 (¥3,400 × 2)</span><span>¥6,800</span></div>
-      <div class="row"><span>12/26 생일 디너 (확정)</span><span>¥22,000</span></div>
-      <div class="total"><span>합계</span><span>¥42,100</span></div>
+  <div class="card" id="budget">
+    <div class="top"><h3 class="title">💰 총예산 계산</h3><span class="pill">100엔 = 831원</span></div>
+    <p class="note" style="margin-top:2px">항목을 체크하면 아래 합계가 바로 바뀝니다. 체크 상태는 이 브라우저에 저장됩니다. 환율은 2026-12-17 기준 100엔 = 831원입니다.</p>
+    <div class="bgroup">
+      <h4 class="bhead">고정비<span class="bnote">예약·진료처럼 이미 정해진 돈</span><b class="bsub-total" data-s="fix">¥0</b></h4>
+      <label class="brow"><input type="checkbox" data-b="sky" data-g="fix" data-p="6800" checked><span class="bbox" aria-hidden="true"></span><span class="bt">시부야 스카이 2인 (12/25 15:40)</span><span class="amt">¥6,800</span></label>
+      <label class="brow"><input type="checkbox" data-b="dinner" data-g="fix" data-p="22000" checked><span class="bbox" aria-hidden="true"></span><span class="bt">OKANOUE 생일 디너 2인 (12/26 19:30)</span><span class="amt">¥22,000</span></label>
+      <label class="brow"><input type="checkbox" data-b="clinic" data-g="fix" data-p="64900" checked><span class="bbox" aria-hidden="true"></span><span class="bt">PIQUÉ CLINIC 진료·처방·증명서 예상</span><span class="amt">¥64,900</span></label>
+      <label class="brow"><input type="checkbox" data-b="transit" data-g="fix" data-p="14000" checked><span class="bbox" aria-hidden="true"></span><span class="bt">N'EX 왕복권 2인 + 시내 교통</span><span class="amt">¥14,000</span></label>
     </div>
-    <p class="note">약 35.2만 원 (2026-11-17 환율 100엔 = 836.76원 기준). 선물 예산 100만 원은 같은 환율로 약 ¥119,500입니다.</p>
+    <div class="bgroup">
+      <h4 class="bhead">예상 식비<span class="bnote">하루 세 끼와 간식</span><b class="bsub-total" data-s="food">¥0</b></h4>
+      <label class="brow"><input type="checkbox" data-b="katsu" data-g="food" data-p="5500" checked><span class="bbox" aria-hidden="true"></span><span class="bt">12/24 돈카츠 아키라 2인</span><span class="amt">¥5,500</span></label>
+      <label class="brow"><input type="checkbox" data-b="meals" data-g="food" data-p="22000" checked><span class="bbox" aria-hidden="true"></span><span class="bt">12/25~27 모닝·일반식 2인</span><span class="amt">¥22,000</span></label>
+      <label class="brow"><input type="checkbox" data-b="cafe" data-g="food" data-p="8000" checked><span class="bbox" aria-hidden="true"></span><span class="bt">카페·디저트·간식·편의점</span><span class="amt">¥8,000</span></label>
+      <label class="brow"><input type="checkbox" data-b="sushi" data-g="food" data-p="22000"><span class="bbox" aria-hidden="true"></span><span class="bt">12/25 카키다 스시 오마카세 차액 (옵션)</span><span class="amt">¥22,000</span></label>
+    </div>
+    <div class="bgroup">
+      <h4 class="bhead">쇼핑 옵션<span class="bnote">선물·면세 쇼핑</span><b class="bsub-total" data-s="shop">¥0</b></h4>
+      <label class="brow"><input type="checkbox" data-b="porter" data-g="shop" data-p="101200" checked><span class="bbox" aria-hidden="true"></span><span class="bt">PORTER 탱커 3WAY 백</span><span class="amt">¥101,200</span></label>
+      <label class="brow"><input type="checkbox" data-b="beams" data-g="shop" data-p="44000"><span class="bbox" aria-hidden="true"></span><span class="bt">BEAMS PLUS 캐시미어 니트</span><span class="amt">¥44,000</span></label>
+      <label class="brow"><input type="checkbox" data-b="glasses" data-g="shop" data-p="50000"><span class="bbox" aria-hidden="true"></span><span class="bt">안경 프레임 (카네코·EYEVAN 예상)</span><span class="amt">¥50,000</span></label>
+      <label class="brow"><input type="checkbox" data-b="goods" data-g="shop" data-p="20000" checked><span class="bbox" aria-hidden="true"></span><span class="bt">유니클로·몽벨·무지·굿즈 소품</span><span class="amt">¥20,000</span></label>
+      <label class="brow"><input type="checkbox" data-b="clothes" data-g="shop" data-p="30000"><span class="bbox" aria-hidden="true"></span><span class="bt">의류·아우터 추가 쇼핑</span><span class="amt">¥30,000</span></label>
+    </div>
+    <div class="bsum">
+      <span class="lab">총예산</span>
+      <span class="yen" id="bTotalYen">¥0</span>
+      <span class="krw" id="bTotalKrw">약 0원</span>
+    </div>
+    <p class="note" id="bHint">체크한 항목만 더한 예상치입니다. 실제 결제 금액과 다를 수 있습니다.</p>
   </div>
 
   <div class="card">
@@ -3716,6 +3758,44 @@ window.__kitReveal = function(){
   document.addEventListener('keydown', function(e){
     if(e.key === 'Escape' && !modal.hidden) close();
   });
+})();
+</script>
+<script>
+(function(){
+  var card = document.getElementById('budget');
+  if(!card) return;
+  var KEY = 'tokyo-kit-2026-budget';
+  var RATE = 8.31; /* 원 per 1엔 (100엔 = 831원) */
+  var rows = Array.prototype.slice.call(card.querySelectorAll('.brow input'));
+  if(!rows.length) return;
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e){ saved = {}; }
+  rows.forEach(function(cb){
+    if(Object.prototype.hasOwnProperty.call(saved, cb.getAttribute('data-b'))) cb.checked = !!saved[cb.getAttribute('data-b')];
+    cb.addEventListener('change', function(){
+      saved[cb.getAttribute('data-b')] = cb.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e){}
+      calc();
+    });
+  });
+  function comma(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function calc(){
+    var sums = {fix:0, food:0, shop:0};
+    rows.forEach(function(cb){
+      if(!cb.checked) return;
+      var g = cb.getAttribute('data-g');
+      sums[g] = (sums[g] || 0) + Number(cb.getAttribute('data-p') || 0);
+    });
+    Array.prototype.forEach.call(card.querySelectorAll('.bsub-total'), function(el){
+      el.textContent = '¥' + comma(sums[el.getAttribute('data-s')] || 0);
+    });
+    var total = sums.fix + sums.food + sums.shop;
+    document.getElementById('bTotalYen').textContent = '¥' + comma(total);
+    document.getElementById('bTotalKrw').textContent = '약 ' + comma(Math.round(total * RATE)) + '원';
+    var picked = rows.filter(function(cb){ return cb.checked; }).length;
+    document.getElementById('bHint').textContent = '체크한 ' + picked + '개 항목만 더한 예상치입니다. 실제 결제 금액과 다를 수 있습니다.';
+  }
+  calc();
 })();
 </script>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
