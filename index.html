@@ -770,8 +770,12 @@ body.opt-open{overflow:hidden}
     <h3 class="title">⏳ 지금 걸려 있는 일정</h3>
     <p class="note" style="margin-top:2px">여행 전에 남은 예약·마감입니다.</p>
     <div class="item">
-      <div class="top"><h4>12/20(토) 11:30</h4><span class="pill gold">재확인</span></div>
+      <div class="top"><h4>12/20(일) 11:30</h4><span class="pill gold">재확인</span></div>
       <p class="meta">PORTER EXCHANGE 시부야 · BEAMS PLUS 하라주쿠 재고와 홀드</p>
+    </div>
+    <div class="item">
+      <div class="top"><h4>12/21(월) 자동결제</h4><span class="pill gold">결제 예정</span></div>
+      <p class="meta">숙소 3박 JR East Hotel Mets Shibuya · ¥129,177</p>
     </div>
   </div>
 
@@ -779,12 +783,12 @@ body.opt-open{overflow:hidden}
     <div class="top"><h3 class="title">💰 총예산 계산</h3><span class="pill">100엔 = 831원</span></div>
     <p class="note" style="margin-top:2px">항목을 체크하고 금액을 넣으면 아래 총예산이 바로 바뀝니다. 체크 상태와 입력한 금액은 이 브라우저에 저장됩니다. 환율은 2026-12-17 기준 100엔 = 831원입니다.</p>
     <div class="bgroup">
-      <h4 class="bhead">항공 · 숙박<span class="bnote">이미 결제한 원화 — 직접 입력</span><b class="bsub-total" data-s="pre">0원</b></h4>
+      <h4 class="bhead">항공<span class="bnote">이미 결제한 원화 — 직접 입력</span><b class="bsub-total" data-s="pre">0원</b></h4>
       <div class="brow"><label class="bw"><input type="checkbox" data-b="air" data-g="pre" data-krw="1" checked><span class="bbox" aria-hidden="true"></span><span class="bt">항공권 2인 (12/24–27 나리타)</span></label><span class="krwin"><input type="number" data-w="air" min="0" step="1000" inputmode="numeric" placeholder="0" value="1244000" aria-label="항공권 2인 (12/24–27 나리타) 원화 금액"><i>원</i></span></div>
-      <div class="brow"><label class="bw"><input type="checkbox" data-b="lodge" data-g="pre" data-krw="1" checked><span class="bbox" aria-hidden="true"></span><span class="bt">숙소 3박 (JR East Hotel Mets Shibuya)</span></label><span class="krwin"><input type="number" data-w="lodge" min="0" step="1000" inputmode="numeric" placeholder="0" aria-label="숙소 3박 (JR East Hotel Mets Shibuya) 원화 금액"><i>원</i></span></div>
     </div>
     <div class="bgroup">
       <h4 class="bhead">고정비<span class="bnote">예약·진료처럼 이미 정해진 돈</span><b class="bsub-total" data-s="fix">¥0</b></h4>
+      <label class="brow"><input type="checkbox" data-b="lodge" data-g="fix" data-p="129177" checked><span class="bbox" aria-hidden="true"></span><span class="bt">숙소 3박 · JR East Hotel Mets Shibuya (12/21 자동결제)</span><span class="amt">¥129,177</span></label>
       <label class="brow"><input type="checkbox" data-b="sky" data-g="fix" data-p="6800" checked><span class="bbox" aria-hidden="true"></span><span class="bt">시부야 스카이 2인 (12/25 15:40)</span><span class="amt">¥6,800</span></label>
       <label class="brow"><input type="checkbox" data-b="dinner" data-g="fix" data-p="22000" checked><span class="bbox" aria-hidden="true"></span><span class="bt">OKANOUE 생일 디너 2인 (12/26 19:30)</span><span class="amt">¥22,000</span></label>
       <label class="brow"><input type="checkbox" data-b="clinic" data-g="fix" data-p="64900" checked><span class="bbox" aria-hidden="true"></span><span class="bt">PIQUÉ CLINIC 진료·처방·증명서 예상</span><span class="amt">¥64,900</span></label>
@@ -3775,9 +3779,9 @@ window.__kitReveal = function(){
     var localJpy = sums.fix + sums.food + sums.shop;
     var localKrw = Math.round(localJpy * RATE);
     document.getElementById('bTotalKrw').textContent = '약 ' + comma(sums.pre + localKrw) + '원';
-    document.getElementById('bBreak').textContent = '현지 엔화 ¥' + comma(localJpy) + ' (약 ' + comma(localKrw) + '원) + 항공·숙소 ' + comma(sums.pre) + '원';
+    document.getElementById('bBreak').textContent = '현지 엔화 ¥' + comma(localJpy) + ' (약 ' + comma(localKrw) + '원) + 항공 ' + comma(sums.pre) + '원';
     var picked = rows.filter(function(cb){ return cb.checked; }).length;
-    document.getElementById('bHint').textContent = '체크한 ' + picked + '개 항목만 더한 예상치입니다. 항공·숙소는 직접 넣은 원화 금액이고, 실제 결제 금액과 다를 수 있습니다.';
+    document.getElementById('bHint').textContent = '체크한 ' + picked + '개 항목만 더한 예상치입니다. 항공은 직접 넣은 원화 금액이고, 실제 결제 금액과 다를 수 있습니다.';
   }
 
   rows.forEach(function(cb){
