@@ -524,6 +524,41 @@ body.lock{overflow:hidden}
   .motion-title{font-size:14.5px}
   .ca-row.wide{grid-template-columns:106px minmax(0,1fr)}
 }
+
+/* ---------- 카페·식당 지역 카드 ---------- */
+.fsub{display:flex;align-items:center;gap:7px;margin:18px 2px 2px;font-size:11.5px;font-weight:700;letter-spacing:.05em;color:var(--blue)}
+.fsub::after{content:"";flex:1;height:1px;background:rgba(27,27,31,.07)}
+.fsub b{font-size:10.5px;font-weight:700;color:#6E6E76;background:rgba(27,27,31,.06);border-radius:999px;padding:2px 7px;letter-spacing:0}
+.fcount{background:var(--lime-soft);color:#4E5A12}
+
+/* ---------- 일정 안 식당·카페 옵션 ---------- */
+.day-opt{display:flex;align-items:center;gap:9px;width:100%;margin:0 0 14px;padding:12px 15px;border:0;border-radius:18px;
+  background:var(--blue-soft);color:var(--blue);font:inherit;font-size:13px;font-weight:650;letter-spacing:-.01em;
+  cursor:pointer;text-align:left;transition:transform .12s,background .2s}
+.day-opt:active{transform:scale(.985)}
+.day-opt i{margin-left:auto;font-style:normal;font-size:12px;font-weight:700;opacity:.72}
+.opt-modal{position:fixed;inset:0;z-index:180;display:flex;align-items:flex-end;justify-content:center}
+.opt-modal[hidden]{display:none}
+.opt-backdrop{position:absolute;inset:0;background:rgba(24,24,28,.44);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.opt-panel{position:relative;display:flex;flex-direction:column;width:100%;max-width:820px;max-height:88vh;
+  background:#F4F4F2;border-radius:28px 28px 0 0;box-shadow:0 -24px 60px -34px rgba(20,20,24,.6);
+  padding:20px 18px calc(16px + env(safe-area-inset-bottom))}
+@media(min-width:760px){.opt-panel{border-radius:28px;margin-bottom:26px;max-height:80vh}}
+.opt-head{display:flex;align-items:flex-start;gap:12px}
+.opt-kicker{font-size:10px;font-weight:700;letter-spacing:.22em;color:var(--blue);text-transform:uppercase}
+.opt-head h3{font-size:19px;font-weight:700;letter-spacing:-.02em;margin-top:5px}
+.opt-x{margin-left:auto;width:34px;height:34px;border:0;border-radius:12px;background:rgba(27,27,31,.06);
+  color:var(--ink2);font-size:14px;font-weight:700;cursor:pointer;line-height:1}
+.opt-tabs{display:flex;gap:8px;margin:16px 0 2px}
+.opt-tab{flex:1;padding:11px 12px;border:0;border-radius:14px;background:rgba(255,255,255,.66);color:var(--ink2);
+  font:inherit;font-size:12.5px;font-weight:650;cursor:pointer;transition:background .18s,color .18s}
+.opt-tab.on{background:var(--lime);color:var(--lime-ink)}
+.opt-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:8px -4px 0;padding:0 4px 4px;-webkit-overflow-scrolling:touch}
+.opt-body .item{background:rgba(255,255,255,.72)}
+.opt-area{display:flex;align-items:center;gap:8px;margin:18px 2px 2px;font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--blue)}
+.opt-area:first-child{margin-top:10px}
+.opt-area span{margin-left:auto;font-size:10.5px;font-weight:700;color:#6E6E76;background:rgba(27,27,31,.06);border-radius:999px;padding:2px 8px;letter-spacing:0}
+body.opt-open{overflow:hidden}
 </style>
 </head>
 <body>
@@ -632,10 +667,10 @@ body.lock{overflow:hidden}
 
   <div class="stats">
     <div class="stat"><b>6</b><span>확정</span></div>
-    <div class="stat"><b>2</b><span>알림</span></div>
+    <div class="stat"><b>1</b><span>알림</span></div>
     <div class="stat"><b>2</b><span>미정</span></div>
   </div>
-  <p class="note" style="margin:-6px 2px 16px">확정 — 항공 · 숙소 3박 · 시부야 스카이 12/25 15:40 · 돈카츠 아키라 12/24 18:30 · PIQUÉ CLINIC 12/26 11:00 · OKANOUE 12/26 19:30. 알림 — 12/20 PORTER·BEAMS 재고·홀드 재확인, 12/23 17:00 케이크 웹 주문 마감. 미정 — N'EX 좌석, 12/25 신주쿠 점심.</p>
+  <p class="note" style="margin:-6px 2px 16px">확정 — 항공 · 숙소 3박 · 시부야 스카이 12/25 15:40 · 돈카츠 아키라 12/24 18:30 · PIQUÉ CLINIC 12/26 11:00 · OKANOUE 12/26 19:30. 알림 — 12/20 PORTER·BEAMS 재고·홀드 재확인. 미정 — N'EX 좌석, 12/25 신주쿠 점심.</p>
 
   <div class="card">
     <div class="top"><h3 class="title">🌤 12/24–27 시부야 날씨</h3><span class="pill gray">12/15 예보</span></div>
@@ -705,14 +740,10 @@ body.lock{overflow:hidden}
 
   <div class="card">
     <h3 class="title">⏳ 지금 걸려 있는 일정</h3>
-    <p class="note" style="margin-top:2px">여행 전에 남은 예약·마감입니다.</p>
+    <p class="note" style="margin-top:2px">여행 전에 남은 예약·재확인입니다.</p>
     <div class="item">
       <div class="top"><h4>12/20(토) 11:30</h4><span class="pill gold">재확인</span></div>
       <p class="meta">PORTER EXCHANGE 시부야 · BEAMS PLUS 하라주쿠 재고와 홀드</p>
-    </div>
-    <div class="item">
-      <div class="top"><h4>12/23(수) 17:00</h4><span class="pill gold">마감</span></div>
-      <p class="meta">생일 케이크 웹 주문 마감 · アンリ・シャルパンティエ 渋谷ヒカリエ ShinQs B2F</p>
     </div>
   </div>
 
@@ -846,6 +877,7 @@ body.lock{overflow:hidden}
       <div class="num">DAY 1</div>
       <div><h3>도착, 시부야 PARCO 집중</h3><p>12월 24일 (목) · 크리스마스 이브</p></div>
     </div>
+        <button type="button" class="day-opt" data-day="1">🍽️ 시부야 식당 · ☕ 카페 옵션 보기<i>↗</i></button>
     <ul class="tl">
       <li><span class="t">14:34</span><div class="d"><strong>渋谷 도착 → 호텔</strong><span>짐 보관, 15:00 체크인</span></div></li>
       <li><span class="t">15:30</span><div class="d"><strong><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=PORTER%20EXCHANGE%20%E6%B8%8B%E8%B0%B7PARCO%201F%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E5%AE%87%E7%94%B0%E5%B7%9D%E7%94%BA15-1" target="_blank" rel="noopener" title="구글 지도에서 열기">시부야 PARCO 1F PORTER EXCHANGE</a></strong><span>탱커 3WAY 백 재고·홀드 확인 — 선물 1순위 · 10:00–21:00</span></div></li>
@@ -855,6 +887,17 @@ body.lock{overflow:hidden}
       <li><span class="t">20:00</span><div class="d"><strong>호텔 복귀</strong><span>원하면 하치코 동상·스크램블 교차로 야경 산책 · 다음 날 러닝복 준비</span></div></li>
     </ul>
     <p class="note">시부야 스카이는 12/25 노을로 확정이라 첫날은 넣지 않았습니다. 15:30~18:00은 <b>PARCO 한 건물</b>에서 1F → 4F → 6F로 올라가며 끝내는 구성이라 지하철을 타지 않습니다. 크리스마스 이브는 시부야 유동인구가 가장 많은 날 중 하나라 첫날은 숙소 반경에서 끝내는 편이 편합니다. 저녁은 도겐자카 <b>돈카츠 아키라 18:30</b>으로 테이블을 잡아 두었고(2명), 메뉴는 자리에서 고르면 됩니다. PARCO에서 도겐자카 쪽으로 걸어 6분, 식사 후 숙소까지는 도보 13분입니다.<br>PARCO에서 나와 도겐자카로 내려오는 길에 <b>유니클로 도겐자카</b>(하치코 출구 도보 5분)가 있고, 우다가와초 쪽으로 3분이면 <b>몽벨 시부야</b>, 공원도리 쪽으로 5분이면 <b>무인양품 모비다관</b>입니다. 시간이 남으면 한 곳만 골라 들르면 됩니다.</p>
+    <div class="acc">
+      <button class="acc-btn" aria-expanded="false">🎨 쇼핑 일찍 끝났을 때 · 비쇼핑 플랜 B <i></i></button>
+      <div class="acc-body"><div>
+      <ul class="list" style="margin:14px 15px 2px">
+        <li><b><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=d47%20MUSEUM%20%E6%B8%8B%E8%B0%B7%E3%83%92%E3%82%AB%E3%83%AA%E3%82%A8" target="_blank" rel="noopener" title="구글 지도에서 열기">d47 MUSEUM</a></b> — 渋谷ヒカリエ 8F · 12:00–20:00 · 무휴 · 자유 기부 입장. <b>47 FASHION 2027</b> 전시. 숙소에서 도보 5분, 40분 코스.</li>
+        <li><b><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E6%B8%8B%E8%B0%B7%E5%85%AC%E5%9C%92%E9%80%9A%E3%82%8A%E3%82%AE%E3%83%A3%E3%83%A9%E3%83%AA%E3%83%BC" target="_blank" rel="noopener" title="구글 지도에서 열기">渋谷公園通りギャラリー</a></b> — PARCO 바로 옆 · 무료 · 전시 ~12/27 · 30분.</li>
+        <li><b><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E9%9D%92%E3%81%AE%E6%B4%9E%E7%AA%9F%20SHIBUYA" target="_blank" rel="noopener" title="구글 지도에서 열기">시부야 청의 동굴 일루미네이션</a></b> — ~12/27 · 일몰 뒤 30~40분 야간 산책. 돈카츠 아키라 저녁(18:30) 뒤에 이어 걷기 좋습니다. 한잔하려면 <a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Music%20Bar%20Lion%20%E6%B8%8B%E8%B0%B7" target="_blank" rel="noopener" title="구글 지도에서 열기">Music Bar Lion</a> · <a class="gmap" href="https://www.google.com/maps/search/?api=1&query=CHOW%20CHOW%20%E6%B8%8B%E8%B0%B7" target="_blank" rel="noopener" title="구글 지도에서 열기">CHOW CHOW 시부야</a>.</li>
+      </ul>
+      <p style="margin:8px 15px 2px">12/24는 PARCO·도겐자카 동선이 18:00에 끝나므로, 쇼핑을 일찍 접으면 저녁 전 40분이나 저녁 뒤 산책으로 넣기 좋습니다. 세 곳 모두 예약이 필요 없습니다.</p>
+      </div></div>
+    </div>
   </div>
 
     <div class="card day" data-f="2">
@@ -862,6 +905,7 @@ body.lock{overflow:hidden}
       <div class="num">DAY 2</div>
       <div><h3>북쪽 한 바퀴 — 이케부쿠로 · 신주쿠 · 스카이 노을</h3><p>12월 25일 (금) · 일출 6:47 · 일몰 16:33</p></div>
     </div>
+        <button type="button" class="day-opt" data-day="2">🍽️ 이케부쿠로 · 신주쿠 · 시부야 식당 · ☕ 카페 옵션 보기<i>↗</i></button>
     <ul class="tl">
       <li><span class="t">07:00</span><div class="d"><strong>러닝 코스 1 (4.7km)</strong><span>일출 6:47, 기온 5°C 내외</span></div></li>
       <li><span class="t">08:30</span><div class="d"><strong>외출 준비 · 샤워</strong><span>호텔 조식 없음 · 모닝 <a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E7%8C%BF%E7%94%B0%E5%BD%A6%E7%8F%88%E7%90%B2%20JR%E6%B8%8B%E8%B0%B7%E6%96%B0%E5%8D%97%E6%94%B9%E6%9C%AD%20Tall" target="_blank" rel="noopener" title="구글 지도에서 열기">사루타히코 커피</a>(도보 1분) · <a class="gmap" href="https://www.google.com/maps/search/?api=1&query=WHITE%20GLASS%20COFFEE%20%E6%B8%8B%E8%B0%B7" target="_blank" rel="noopener" title="구글 지도에서 열기">WHITE GLASS COFFEE</a>(5분) · <a class="gmap" href="https://www.google.com/maps/search/?api=1&query=BUY%20ME%20STAND%20%E6%B8%8B%E8%B0%B7" target="_blank" rel="noopener" title="구글 지도에서 열기">BUY ME STAND</a>(6분)</span></div></li>
@@ -902,6 +946,18 @@ body.lock{overflow:hidden}
       <button class="acc-btn" aria-expanded="false">하라주쿠·오모테산도는 12/26에 <i></i></button>
       <div class="acc-body"><div><p style="margin-top:2px">이날은 스카이 노을 시간(16:33)에 맞춰 14:00에 시부야로 돌아오는 구성이라 하라주쿠·오모테산도를 넣지 않았습니다. BEAMS PLUS 하라주쿠와 오모테산도 안경 투어는 다음 날 14:00에 이어서 보면 시부야에서 JR 2정거장·도보 15분 거리라 동선이 겹치지 않습니다.</p></div></div>
     </div>
+    <div class="acc">
+      <button class="acc-btn" aria-expanded="false">🎨 쇼핑 대신 전시·체험 · 비쇼핑 플랜 B <i></i></button>
+      <div class="acc-body"><div>
+      <ul class="list" style="margin:14px 15px 2px">
+        <li><b><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E3%82%B3%E3%83%8B%E3%82%AB%E3%83%9F%E3%83%8E%E3%83%AB%E3%82%BF%E3%83%97%E3%83%A9%E3%83%8D%E3%82%BF%E3%83%AA%E3%82%A6%E3%83%A0%E6%BA%80%E5%A4%A9%20%E3%82%B5%E3%83%B3%E3%82%B7%E3%83%A3%E3%82%A4%E3%83%B3%E3%82%B7%E3%83%86%E3%82%A3" target="_blank" rel="noopener" title="구글 지도에서 열기">코니카미노르타 플라네타리움 만텐</a></b> — サンシャインシティ · 11:00–20:00 상영 · 12/25까지 크리스마스 <b>Welcome Dome</b> 연출 · 50분 휴식 체험. 세이부·애니메이트와 같은 블록입니다.</li>
+        <li><b><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E3%82%B5%E3%83%B3%E3%82%B7%E3%83%A3%E3%82%A4%E3%83%B3%E6%B0%B4%E6%97%8F%E9%A4%A8" target="_blank" rel="noopener" title="구글 지도에서 열기">선샤인 수족관</a></b> — サンシャインシティ 옥상 · 12/24·25는 20:00까지 연장 · 산타 다이버·야외 일루미네이션 · 60~90분.</li>
+        <li><b><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E5%AE%BF%E5%BE%A1%E8%8B%91" target="_blank" rel="noopener" title="구글 지도에서 열기">신주쿠 교엔</a></b> — 입장 ~16:00 · 12/25 정상 개원 · 점심 뒤 시간이 남으면 겨울 정원·온실 60분 산책.</li>
+        <li><b><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=PARCO%20MUSEUM%20TOKYO" target="_blank" rel="noopener" title="구글 지도에서 열기">PARCO MUSEUM TOKYO</a></b> — 시부야 PARCO 4F · 12/25 오픈 <b>Queer Art Lessons</b> · 스카이 입장(15:40) 전 30분 컷.</li>
+      </ul>
+      <p style="margin:8px 15px 2px">조합 예 — 11:00 플라네타리움 → 12:00 신주쿠 점심 → 14:00 시부야 복귀 → 14:30 PARCO MUSEUM → 15:40 스카이. 세이부를 먼저 보는 원래 순서를 그대로 두고 한 곳만 더해도 됩니다.</p>
+      </div></div>
+    </div>
   </div>
 
     <div class="card day" data-f="3">
@@ -909,6 +965,7 @@ body.lock{overflow:hidden}
       <div class="num">DAY 3</div>
       <div><h3>생일 — 클리닉 · 진난 · 하라주쿠 · 디너</h3><p>12월 26일 (토) · 일몰 16:34</p></div>
     </div>
+        <button type="button" class="day-opt" data-day="3">🍽️ 시부야 · 하라주쿠 · 오모테산도 식당 · ☕ 카페 옵션 보기<i>↗</i></button>
     <ul class="tl">
       <li><span class="t">07:30</span><div class="d"><strong>러닝 코스 2 (5.6km) 또는 코스 3 (4.2km)</strong><span>출발 07:30 · 기온 5°C 내외</span></div></li>
       <li><span class="t">09:00</span><div class="d"><strong>외출 준비 · 샤워</strong><span>호텔 조식 없음 · 11:00 클리닉 전 모닝 <a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E7%8C%BF%E7%94%B0%E5%BD%A6%E7%8F%88%E7%90%B2%20JR%E6%B8%8B%E8%B0%B7%E6%96%B0%E5%8D%97%E6%94%B9%E6%9C%AD%20Tall" target="_blank" rel="noopener" title="구글 지도에서 열기">사루타히코 커피</a>(도보 1분) · <a class="gmap" href="https://www.google.com/maps/search/?api=1&query=WHITE%20GLASS%20COFFEE%20%E6%B8%8B%E8%B0%B7" target="_blank" rel="noopener" title="구글 지도에서 열기">WHITE GLASS COFFEE</a>(5분) · <a class="gmap" href="https://www.google.com/maps/search/?api=1&query=BUY%20ME%20STAND%20%E6%B8%8B%E8%B0%B7" target="_blank" rel="noopener" title="구글 지도에서 열기">BUY ME STAND</a>(6분)</span></div></li>
@@ -926,6 +983,18 @@ body.lock{overflow:hidden}
       <button class="acc-btn" aria-expanded="false">선물 동선 팁 <i></i></button>
       <div class="acc-body"><div><p style="margin-top:2px">11:00 클리닉이 시부야 1초메 ICIビル이라 미야시타파크를 지나 진난 편집샵 거리로 바로 이어집니다. 11:30~13:00에 시부야 진난에서 BEAMS MEN·SHIPS·FREAK'S STORE를 보고 13:00에 점심, 14:00부터 하라주쿠 BEAMS PLUS에서 니트를, 15:00에 오모테산도 EYEVAN에서 안경을 보면 16:30 점등에 맞춰 일루미네이션까지 볼 수 있습니다. 디너가 19:30이라 18:00에 시부야로 돌아와 숙소에서 잠깐 쉬면 됩니다.</p></div></div>
     </div>
+    <div class="acc">
+      <button class="acc-btn" aria-expanded="false">🎨 쇼핑 대신 미술관·산책 · 비쇼핑 플랜 B <i></i></button>
+      <div class="acc-body"><div>
+      <ul class="list" style="margin:14px 15px 2px">
+        <li><b><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E3%83%AF%E3%82%BF%E3%83%AA%E3%82%A6%E3%83%A0%E7%BE%8E%E8%A1%93%E9%A4%A8" target="_blank" rel="noopener" title="구글 지도에서 열기">와타리움 미술관</a></b> — 11:00–19:00 (12/26 정상 개관) · 왕슈 <b>Architecture as Garden</b> · BEAMS PLUS 하라주쿠에서 도보 8분 · 60분.</li>
+        <li><b><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E3%83%A9%E3%82%A4%E3%82%AB%E3%82%AE%E3%83%A3%E3%83%A9%E3%83%AA%E3%83%BC%E8%A1%A8%E5%8F%82%E9%81%93" target="_blank" rel="noopener" title="구글 지도에서 열기">라이카 갤러리 오모테산도</a></b> — 神宮前5-16-15 라이카表参道店 2F · 11:00–19:00(월 휴관) · 무료 · 모리 히카리 사진전 <b>秘色</b>(12/11–3/7) · 20분.</li>
+        <li><b><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=GYRE%20GALLERY%20%E8%A1%A8%E5%8F%82%E9%81%93" target="_blank" rel="noopener" title="구글 지도에서 열기">GYRE GALLERY</a></b> · <b><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Seeen%20%E5%8E%9F%E5%AE%BF" target="_blank" rel="noopener" title="구글 지도에서 열기">Seeen 하라주쿠</a></b> — 오모테산도 대로변 현대미술·건축 공간 · 각 20분.</li>
+        <li><b><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E6%98%8E%E6%B2%BB%E7%A5%9E%E5%AE%AE" target="_blank" rel="noopener" title="구글 지도에서 열기">메이지신궁 숲길</a></b> · <b><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E6%98%8E%E6%B2%BB%E7%A5%9E%E5%AE%AE%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%A2%E3%83%A0" target="_blank" rel="noopener" title="구글 지도에서 열기">메이지신궁 뮤지엄</a></b> — 숲길 ~16:00 · 뮤지엄 10:00–16:30(토 개관) · 해 지기 전 40분 산책하고 16:30 일루미네이션으로 이어집니다.</li>
+      </ul>
+      <p style="margin:8px 15px 2px">네즈 미술관은 12/26–1/4, 오타 기념 미술관은 12/24–1/5 휴관이라 뺐습니다. 와타리움·라이카 갤러리는 월요일 휴관이라 12/26(토)에는 열려 있습니다.</p>
+      </div></div>
+    </div>
   </div>
 
     <div class="card day" data-f="4">
@@ -933,6 +1002,7 @@ body.lock{overflow:hidden}
       <div class="num">DAY 4</div>
       <div><h3>출발</h3><p>12월 27일 (일) · NRT 13:25</p></div>
     </div>
+        <button type="button" class="day-opt" data-day="4">☕ 시부야 아침 모닝 카페 · 🍽️ 점심 후보 보기<i>↗</i></button>
     <ul class="tl">
       <li><span class="t">07:30</span><div class="d"><strong>외출 준비 · 짐 정리</strong><span>호텔 조식 없음 · 모닝 <a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E7%8C%BF%E7%94%B0%E5%BD%A6%E7%8F%88%E7%90%B2%20JR%E6%B8%8B%E8%B0%B7%E6%96%B0%E5%8D%97%E6%94%B9%E6%9C%AD%20Tall" target="_blank" rel="noopener" title="구글 지도에서 열기">사루타히코 커피</a>(도보 1분) · <a class="gmap" href="https://www.google.com/maps/search/?api=1&query=WHITE%20GLASS%20COFFEE%20%E6%B8%8B%E8%B0%B7" target="_blank" rel="noopener" title="구글 지도에서 열기">WHITE GLASS COFFEE</a>(5분) · <a class="gmap" href="https://www.google.com/maps/search/?api=1&query=BUY%20ME%20STAND%20%E6%B8%8B%E8%B0%B7" target="_blank" rel="noopener" title="구글 지도에서 열기">BUY ME STAND</a>(6분) · 원하면 3.5km 짧은 러닝</span></div></li>
       <li><span class="t">09:15</span><div class="d"><strong>체크아웃 → 渋谷駅</strong><span>도보 4~5분</span></div></li>
@@ -1056,189 +1126,209 @@ body.lock{overflow:hidden}
 <!-- ================= 5. 카페 · 식당 ================= -->
 <section class="panel" id="food" role="tabpanel">
   <div class="sec-head"><h2>카페 · 식당</h2><span>05 / 08</span></div>
-  <div class="chips" data-chips data-for="#foodList .fcard">
+  <div class="chips" id="foodChips" data-chips data-for="#foodList .item">
     <button class="chipbtn on" data-f="all">전체</button>
     <button class="chipbtn" data-f="meal">식사</button>
     <button class="chipbtn" data-f="cafe">카페·모닝</button>
-    <button class="chipbtn" data-f="sweet">디저트·케이크</button>
+    <button class="chipbtn" data-f="sweet">디저트</button>
   </div>
   <div id="foodList">
-  <div class="card fcard" data-f="meal">
-    <h3 class="title">🍜 라멘 · 소바 · 우동</h3>
-    <p class="note" style="margin-top:2px">9곳 · 라멘 · 소바 · 우동 후보. 영업시간과 휴무는 방문 전에 확인하세요.</p>
-    <div style="margin-top:12px">
-    <div class="item" data-f="meal">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E9%BA%BA%E5%B1%8B%E6%AD%A6%E8%94%B5%20%E6%9D%B1%E4%BA%AC" target="_blank" rel="noopener" title="구글 지도에서 열기">麺屋武蔵</a></h4><span class="pill gray">3.9</span></div>
-      <p class="meta">라멘 · ¥1,000~2,000</p>
-    </div>
-    <div class="item" data-f="meal">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=SUBA%20VS%20%E6%9D%B1%E4%BA%AC%20%E3%81%9D%E3%81%B0" target="_blank" rel="noopener" title="구글 지도에서 열기">SUBA VS</a></h4><span class="pill gray">4.1</span></div>
-      <p class="meta">소바 · ¥1,000~2,000</p>
-    </div>
-    <div class="item" data-f="meal">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%E4%BA%8C%E9%83%8E%20%E6%B1%A0%E8%A2%8B%E6%9D%B1%E5%8F%A3%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E8%B1%8A%E5%B3%B6%E5%8C%BA" target="_blank" rel="noopener" title="구글 지도에서 열기">ラーメン二郎 池袋東口店</a></h4><span class="pill gray">3.8</span></div>
-      <p class="meta">이케부쿠로 · 라멘</p>
-    </div>
-    <div class="item" data-f="meal">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E9%BA%BA%E5%87%A6%20%E8%8A%B1%E7%94%B0%20%E6%B1%A0%E8%A2%8B%E5%BA%97" target="_blank" rel="noopener" title="구글 지도에서 열기">麺処 花田 池袋店</a></h4><span class="pill gray">3.73</span></div>
-      <p class="meta">東池袋1-23-8 · 진한 미소라멘 · 동쪽 출구에서 선샤인시티·애니메이트 가는 길 · <b>메모: 타베로그 3.73 · 12/25 점심 옵션 · 줄 서는 집이라 11:30 이전이 낫습니다</b></p>
-    </div>
-    <div class="item" data-f="meal">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=Ramen%20Jazzy%20Beats%20%E4%B8%AD%E7%9B%AE%E9%BB%92" target="_blank" rel="noopener" title="구글 지도에서 열기">Ramen Jazzy Beats</a></h4><span class="pill gray">나카메구로</span></div>
-      <p class="meta">라멘</p>
-    </div>
-    <div class="item" data-f="meal">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%89%E3%83%BC%E3%82%81%E3%82%93%20%E3%81%9A%E3%82%93%E3%81%A9%E3%81%86%E5%B1%8B%20%E6%96%B0%E5%AE%BF" target="_blank" rel="noopener" title="구글 지도에서 열기">라멘 존도야 신주쿠</a></h4><span class="pill gray">신주쿠</span></div>
-      <p class="meta">라멘</p>
-    </div>
-    <div class="item" data-f="meal">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%80%E3%81%8E%E3%81%A8%E3%82%AA%E3%83%AA%E3%83%BC%E3%83%96%20%E9%8A%80%E5%BA%A7" target="_blank" rel="noopener" title="구글 지도에서 열기">무기토 올리브 긴자</a></h4><span class="pill gray">긴자</span></div>
-      <p class="meta">라멘 · 이번 동선 밖</p>
-    </div>
-    <div class="item" data-f="meal">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B2%B9%E3%81%9D%E3%81%B0%20%E9%8A%80%E5%BA%A7%E7%B5%84" target="_blank" rel="noopener" title="구글 지도에서 열기">아부라소바 긴자구미</a></h4><span class="pill gray">긴자</span></div>
-      <p class="meta">라멘 · 이번 동선 밖</p>
-    </div>
-    <div class="item" data-f="meal">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%8A%E3%81%9D%E3%81%B0%E3%81%AE%E7%94%B2%E8%B3%80%20%E6%9D%B1%E4%BA%AC" target="_blank" rel="noopener" title="구글 지도에서 열기">오소바노 코우카</a></h4><span class="pill gray">지점 미확인</span></div>
-      <p class="meta">소바 · 우니 소바</p>
-    </div>    </div>
-  </div>
-  <div class="card fcard" data-f="meal">
-    <h3 class="title">🍖 돈카츠 · 규카츠 · 스테이크 · 양식</h3>
-    <p class="note" style="margin-top:2px">13곳 · 돈카츠 · 규카츠 · 스테이크 · 양식 후보. 예약이 필요한 곳은 전날까지 자리를 확인하세요.</p>
-    <div style="margin-top:12px">
-    <div class="item" data-f="meal">
+  <div class="card fcard" data-area="shibuya">
+    <div class="top"><h3 class="title">📍 시부야</h3><span class="pill fcount">29곳</span></div>
+    <p class="note" style="margin-top:2px">숙소 거점. 도보나 지하철 1정거장 안에서 대부분 해결됩니다.</p>
+    <div class="fgroup" data-g="meal">
+      <h4 class="fsub">🍽 식사<b>15</b></h4>
+    <div class="item" data-f="meal" data-area="shibuya">
       <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E6%B8%8B%E8%B0%B7%E9%89%84%E6%9D%BF%E7%84%BC%E3%81%8D%20OKANOUE%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E9%81%93%E7%8E%84%E5%9D%821-17-7%20%E3%81%84%E3%81%A1%E3%81%AE%E3%83%93%E3%83%AB4F" target="_blank" rel="noopener" title="구글 지도에서 열기">渋谷鉄板焼き OKANOUE</a></h4><span class="pill green">예약 확정</span></div>
       <p class="meta">시부야 도겐자카 · 철판구이 · 1인 ¥11,000 코스(전복·안심·등심 9품) · 4.6 · 12/26 19:30 2명</p>
     </div>
-    <div class="item" data-f="meal">
+    <div class="item" data-f="meal" data-area="shibuya">
       <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E6%B8%8B%E8%B0%B7%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4%20%E3%81%82%E3%81%8D%E3%82%89%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E9%81%93%E7%8E%84%E5%9D%822-20-3" target="_blank" rel="noopener" title="구글 지도에서 열기">渋谷とんかつ あきら</a></h4><span class="pill green">예약 확정</span></div>
       <p class="meta">도겐자카 2-20-3 モンテ道玄坂 1F(시부야역 도보 5분) · 돈카츠 · ¥2,000~2,999 · 4.0 · 매일 11:00–22:00(LO 22:00) · <b>12/24 18:30 2명 테이블 예약</b></p>
     </div>
-    <div class="item" data-f="meal">
+    <div class="item" data-f="meal" data-area="shibuya">
       <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=FRESHNESS%20BURGER%20%E6%B8%8B%E8%B0%B7%E6%9D%B1%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA" target="_blank" rel="noopener" title="구글 지도에서 열기">FRESHNESS BURGER 渋谷東店</a></h4><span class="pill gray">3.4</span></div>
       <p class="meta">시부야 · 버거</p>
     </div>
-    <div class="item" data-f="meal">
+    <div class="item" data-f="meal" data-area="shibuya">
       <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%8C%BD%E8%82%89%E3%81%A8%E7%B1%B3%20%E6%B8%8B%E8%B0%B7" target="_blank" rel="noopener" title="구글 지도에서 열기">히키니쿠토 코메 시부야</a></h4><span class="pill gray">시부야</span></div>
       <p class="meta">함바그 정식</p>
     </div>
-    <div class="item" data-f="meal">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=Garden%20House%20Shinjuku" target="_blank" rel="noopener" title="구글 지도에서 열기">Garden House Shinjuku</a></h4><span class="pill gray">신주쿠</span></div>
-      <p class="meta">레스토랑·카페 · 생일 플레이트</p>
-    </div>
-    <div class="item" data-f="meal">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%AC%E3%83%83%E3%83%89%E3%83%AD%E3%83%83%E3%82%AF%20%E5%8E%9F%E5%AE%BF" target="_blank" rel="noopener" title="구글 지도에서 열기">레드락 하라주쿠</a></h4><span class="pill gray">하라주쿠</span></div>
-      <p class="meta">스테이크동</p>
-    </div>
-    <div class="item" data-f="meal">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%89%9B%E3%82%AB%E3%83%84%20%E4%BA%AC%E9%83%BD%E5%8B%9D%E7%89%9B%20%E9%8E%8C%E5%80%89" target="_blank" rel="noopener" title="구글 지도에서 열기">카츠규 가마쿠라</a></h4><span class="pill gray">가마쿠라</span></div>
-      <p class="meta">규카츠 · 이번 동선 밖</p>
-    </div>
-    <div class="item" data-f="meal">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Apollo%20Ginza" target="_blank" rel="noopener" title="구글 지도에서 열기">The Apollo Ginza</a></h4><span class="pill gray">긴자</span></div>
-      <p class="meta">레스토랑 · 생일 플레이트 · 이번 동선 밖</p>
-    </div>
-    <div class="item" data-f="meal">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A4%E3%83%9E%E3%82%AB%E3%83%84%20%E9%8A%80%E5%BA%A7%E5%BA%97" target="_blank" rel="noopener" title="구글 지도에서 열기">이마카츠 긴자점</a></h4><span class="pill gray">긴자</span></div>
-      <p class="meta">돈카츠 · 닭안심튀김 · 이번 동선 밖</p>
-    </div>
-    <div class="item" data-f="meal">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=ARAMAKI%20%E6%9D%B1%E4%BA%AC%E3%82%BF%E3%83%AF%E3%83%BC%20%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3" target="_blank" rel="noopener" title="구글 지도에서 열기">ARAMAKI</a></h4><span class="pill gray">도쿄타워 근처</span></div>
-      <p class="meta">레스토랑 · 미쉐린 등재 · 이번 동선 밖</p>
-    </div>
-    <div class="item" data-f="meal">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E4%BA%AC%E3%83%88%E3%83%B3%E3%83%86%E3%82%AD%20%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7Akiba" target="_blank" rel="noopener" title="구글 지도에서 열기">도쿄 돈테키 요도바시Akiba점</a></h4><span class="pill gray">아키하바라</span></div>
-      <p class="meta">돈테키 정식 · 요도바시Akiba 8F · 이번 동선 밖</p>
-    </div>
-    <div class="item" data-f="meal">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=Tony%27s%20Pizza%20%E6%9D%B1%E4%BA%AC" target="_blank" rel="noopener" title="구글 지도에서 열기">Tony&#x27;s Pizza</a></h4><span class="pill gray">지점 미확인</span></div>
-      <p class="meta">피자 · 1968년부터 영업</p>
-    </div>
-    <div class="item" data-f="meal">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%82%89%E3%81%A8%E3%83%93%E3%82%B9%E3%83%88%E3%83%AD%20is%20%E6%9D%B1%E4%BA%AC" target="_blank" rel="noopener" title="구글 지도에서 열기">니쿠토비스트로 is</a></h4><span class="pill gray">지점 미확인</span></div>
-      <p class="meta">비스트로</p>
-    </div>    </div>
-  </div>
-  <div class="card fcard" data-f="meal">
-    <h3 class="title">🥩 야키니쿠 · 야키토리</h3>
-    <p class="note" style="margin-top:2px">7곳 · 야키니쿠 · 야키토리 후보. 예약이 필요한 곳은 전날까지 자리를 확인하세요.</p>
-    <div style="margin-top:12px">
-    <div class="item" data-f="meal">
+    <div class="item" data-f="meal" data-area="shibuya">
       <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%89%9B%E3%81%9F%E3%82%93%E3%81%AE%E6%AA%B8%E6%AA%AC%20%E6%B8%8B%E8%B0%B7%E5%BA%97" target="_blank" rel="noopener" title="구글 지도에서 열기">규탕노레몬 시부야점</a></h4><span class="pill gray">시부야 도겐자카</span></div>
       <p class="meta">규탕(우설) 맛집 · 예약 추천</p>
     </div>
-    <div class="item" data-f="meal">
+    <div class="item" data-f="meal" data-area="shibuya">
       <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%84%BC%E8%82%89ZENIBA%20%E7%A5%9E%E5%AE%AE%E5%89%8D" target="_blank" rel="noopener" title="구글 지도에서 열기">야키니쿠 제니바</a></h4><span class="pill gray">시부야·진구마에</span></div>
       <p class="meta">야키니쿠 · GEMS 진구마에 10F</p>
     </div>
-    <div class="item" data-f="meal">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%B0%E5%AE%BF%20%E7%84%BC%E8%82%89%20%E5%92%8C%E7%89%9B" target="_blank" rel="noopener" title="구글 지도에서 열기">소우이 마력</a></h4><span class="pill gray">신주쿠</span></div>
-      <p class="meta">야키니쿠</p>
-    </div>
-    <div class="item" data-f="meal">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%84%E3%81%9B%E3%82%84%20%E5%90%89%E7%A5%A5%E5%AF%BA" target="_blank" rel="noopener" title="구글 지도에서 열기">이세야 기치조지</a></h4><span class="pill gray">기치조지</span></div>
-      <p class="meta">야키토리 · 100년 된 가게 · 이번 동선 밖</p>
-    </div>
-    <div class="item" data-f="meal">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=YAKINIKU%20INOUE%20GINZA" target="_blank" rel="noopener" title="구글 지도에서 열기">INOUE GINZA</a></h4><span class="pill gray">긴자</span></div>
-      <p class="meta">야키니쿠 · 점심 스테키동 · 이번 동선 밖</p>
-    </div>
-    <div class="item" data-f="meal">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%AB%E3%83%8A%E3%82%AB%E3%83%AA%20%E6%9D%B1%E4%BA%AC%20%E3%82%8D%E3%81%B0%E3%81%9F%E7%84%BC%E3%81%8D" target="_blank" rel="noopener" title="구글 지도에서 열기">카나카리</a></h4><span class="pill gray">지점 미확인</span></div>
-      <p class="meta">로바타야키</p>
-    </div>
-    <div class="item" data-f="meal">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%B3%A5%E8%B2%B4%E6%97%8F%20%E6%9D%B1%E4%BA%AC" target="_blank" rel="noopener" title="구글 지도에서 열기">토리키조쿠</a></h4><span class="pill gray">체인</span></div>
-      <p class="meta">야키토리 이자카야</p>
-    </div>    </div>
-  </div>
-  <div class="card fcard" data-f="meal">
-    <h3 class="title">🍣 스시 · 카이센동</h3>
-    <p class="note" style="margin-top:2px">11곳 · 스시 · 카이센동 후보. 오마카세는 예약과 취소 규정을 먼저 확인하세요.</p>
-    <div style="margin-top:12px">
-    <div class="item" data-f="meal">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E3%81%A4%E3%81%98%E5%8D%8A%20%E6%9D%B1%E4%BA%AC%E3%83%9F%E3%83%83%E3%83%89%E3%82%BF%E3%82%A6%E3%83%B3%E5%BA%97" target="_blank" rel="noopener" title="구글 지도에서 열기">つじ半 東京ミッドタウン店</a></h4><span class="pill gray">12/26 점심 후보</span></div>
-      <p class="meta">東京都港区赤坂9-7-1 東京ミッドタウン ガレリアB1 · 해산물 돈부리 · 11:00–21:00(LO 20:30) · 오모테산도에서 지하철 1정거장(노기자카역 도보 5분) · <b>메모: 전 지점 예약 불가·워크인 전용 · 실내 대기 가능 · 카드 결제 가능 · 대안 카구라자카점(新宿区神楽坂3-2 山ノ内ビル 1F, 이다바시역, 11:00–21:00) · ¥1,350~¥3,900</b></p>
-    </div>
-    <div class="item" data-f="meal">
+    <div class="item" data-f="meal" data-area="shibuya">
       <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=SUSHI+TOKYO+TEN+%E6%B8%8B%E8%B0%B7%E3%82%B9%E3%83%88%E3%83%AA%E3%83%BC%E3%83%A0" target="_blank" rel="noopener" title="구글 지도에서 열기">SUSHI TOKYO TEN、 渋谷</a></h4><span class="pill gray">숙소 도보 3분</span></div>
       <p class="meta">시부야 스트림 3F · 스시 오마카세 · <b>메모: 점심 방문 추천 · 12/24·25 예약 가능 · 런치 ¥5,500(11:00/13:30) · 디너 ¥9,900 · 완전 캐시리스 · 당일 취소 100%</b></p>
     </div>
-    <div class="item" data-f="meal">
+    <div class="item" data-f="meal" data-area="shibuya">
       <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E3%81%8B%E3%81%8D%E3%81%A0%E9%AE%A8+%E6%B8%8B%E8%B0%B7%E5%BA%97" target="_blank" rel="noopener" title="구글 지도에서 열기">かきだ鮨 渋谷店</a></h4><span class="pill gray">숙소 도보 3분</span></div>
       <p class="meta">시부야 사쿠라스테이지 4F · 스시 오마카세·무한리필 · <b>메모: 점심(12:00/14:00) 추천 · 12/24·25 예약 가능 · 오마카세 ¥12,000(스시 리필) / 당일방문 ¥6,000 · 완전 캐시리스 · 전일 50%/당일 100% 취소료</b></p>
     </div>
-    <div class="item" data-f="meal">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E3%81%8B%E3%81%8D%E3%81%A0%E9%AE%A8%20%E6%96%B0%E5%AE%BF%E7%B7%8F%E6%9C%AC%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E4%BB%A3%E3%80%85%E6%9C%A82-2-1%20%E5%B0%8F%E7%94%B0%E6%80%A5%E3%83%9B%E3%83%86%E3%83%AB%E3%82%BB%E3%83%B3%E3%83%81%E3%83%A5%E3%83%AA%E3%83%BC%E3%82%B5%E3%82%B6%E3%83%B3%E3%82%BF%E3%83%AF%E3%83%BC19F" target="_blank" rel="noopener" title="구글 지도에서 열기">かきだ鮨 新宿総本店 · Sushi Kakida 신주쿠</a></h4><span class="pill gray">12/25 점심 후보</span></div>
-      <p class="meta">신주쿠 오다큐 호텔 센추리 서던타워 19F · 오마카세(리필) · 매일 12:00–23:00 (점심 12:00/14:00, 저녁 19:00/21:30) · <b>메모: 12/25 점심 유동 후보 · TableCheck 예약 필요(아직 확정 아님) · 카운터 점심 ¥12,000 / 저녁 ¥15,000 (1음료·서비스료 10% 별도)</b></p>
-    </div>
-    <div class="item" data-f="meal">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E3%81%99%E3%81%97%E5%87%A6%20%E5%BF%97%E3%81%92%E3%82%8B%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E8%88%9F%E7%94%BA15" target="_blank" rel="noopener" title="구글 지도에서 열기">すし処 志げる · 스시 도코로 시게루</a></h4><span class="pill gray">빕구르망</span></div>
-      <p class="meta">신주쿠구 후나마치 15 1F (아케보노바시역 A1 1분) · 에도마에 오마카세 · 매일 17:00–23:00 (점심 휴무) · <b>메모: 미슐랭 빕구르망 · ¥8,000–¥9,999 · 전화/대행 예약 필요(최근 예약 누락 후기 주의)</b></p>
-    </div>
-    <div class="item" data-f="meal">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E6%9D%BE%E9%87%8E%E5%AF%BF%E3%81%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E8%B1%8A%E5%B3%B6%E5%8C%BA%E5%8D%97%E9%95%B7%E5%B4%8E2-16-12" target="_blank" rel="noopener" title="구글 지도에서 열기">松野寿し · 마츠노 스시</a></h4><span class="pill gray">8석 · 현금만</span></div>
-      <p class="meta">도시마구 미나미나가사키 2-16-12 (시이나마치역 6분) · 에도마에 오마카세 · 월·화·목·금·토 17:00–21:30 / 일 12:00–13:30, 17:00–21:30 (수 휴무) · <b>메모: 미슐랭 빕구르망 8석 · ¥5,500–¥14,999 · 일본어 전화 예약 전용 · 현금만 가능</b></p>
-    </div>
-    <div class="item" data-f="meal">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E9%AE%A8%20%E4%B8%80%E6%96%B0%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%AF%E5%8C%BA%E8%B5%A4%E5%9D%822-5-6" target="_blank" rel="noopener" title="구글 지도에서 열기">鮨 一新 · Sushi Isshin</a></h4><span class="pill gray">회원 전용</span></div>
-      <p class="meta">미나토구 아카사카 2-5-6 (다메이케산노역 3분) · 초밥 · 평일 17:00–22:00 / 주말 11:30–14:00, 17:00–22:00 · <b>메모: 관동 IT 소프트웨어 건강보험조합 회원 전용 — 일반인 예약 불가</b></p>
-    </div>
-    <div class="item" data-f="meal">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E3%81%99%E3%81%97%E3%82%8F%E3%81%95%E3%81%B3%20%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7Akiba%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E7%A5%9E%E7%94%B0%E8%8A%B1%E5%B2%A1%E7%94%BA1-1" target="_blank" rel="noopener" title="구글 지도에서 열기">すしわさび ヨドバシAkiba店</a></h4><span class="pill gray">4.0</span></div>
-      <p class="meta">아키하바라 요도바시 8F · 초밥·텐푸라 · 11:00–23:00 · 이번 동선 밖</p>
-    </div>
-    <div class="item" data-f="meal">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E3%81%99%E3%81%97%E3%81%96%E3%82%93%E3%81%BE%E3%81%84%20%E6%B1%A0%E8%A2%8B%E6%9D%B1%E5%8F%A3%E5%BA%97" target="_blank" rel="noopener" title="구글 지도에서 열기">すしざんまい 池袋東口店</a></h4><span class="pill gray">11:00~</span></div>
-      <p class="meta">南池袋1-27-8 · 세이부 바로 옆·동쪽 출구 도보 3분 · 연중무휴 · 스시·카이센동 · <b>메모: 예약 없이 들르기 좋은 곳 · 12/25 점심 옵션</b></p>
-    </div>
-    <div class="item" data-f="meal">
+    <div class="item" data-f="meal" data-area="shibuya">
       <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%A2%85%E4%B8%98%E5%AF%BF%E5%8F%B8%E3%81%AE%E7%BE%8E%E7%99%BB%E5%88%A9%20%E6%B8%8B%E8%B0%B7" target="_blank" rel="noopener" title="구글 지도에서 열기">스시노미도리 시부야점</a></h4><span class="pill gray">시부야</span></div>
       <p class="meta">회전초밥</p>
     </div>
-    <div class="item" data-f="meal">
+    <div class="item" data-f="meal" data-area="shibuya">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=CHOW%20CHOW%20%E6%B8%8B%E8%B0%B7%20%E3%83%AF%E3%82%A4%E3%83%B3%E3%83%90%E3%83%BC" target="_blank" rel="noopener" title="구글 지도에서 열기">CHOW CHOW 시부야</a></h4><span class="pill gray">시부야</span></div>
+      <p class="meta">와인바</p>
+    </div>
+    <div class="item" data-f="meal" data-area="shibuya">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=Music%20Bar%20Lion%20%E6%B8%8B%E8%B0%B7" target="_blank" rel="noopener" title="구글 지도에서 열기">Music Bar Lion 시부야</a></h4><span class="pill gray">시부야</span></div>
+      <p class="meta">뮤직바</p>
+    </div>
+    <div class="item" data-f="meal" data-area="shibuya">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=MOHEJI%20%E6%B8%8B%E8%B0%B7%E3%82%B9%E3%82%AF%E3%83%A9%E3%83%B3%E3%83%96%E3%83%AB%E3%82%B9%E3%82%AF%E3%82%A8%E3%82%A2%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B72-24-12%2012F" target="_blank" rel="noopener" title="구글 지도에서 열기">MOHEJI 渋谷スクランブルスクエア</a></h4><span class="pill gray">12/25 저녁</span></div>
+      <p class="meta">시부야 스크램블스퀘어 12F · 몬자야키 · ¥2,000~3,000 · 11:00–23:00 · <b>메모: 12/25 저녁 유동 후보 · 예약 불가 워크인 — 17:00~17:30 웨이팅 접수 · 저녁 테이블피 ¥400/인(기본 요리 나옴)</b></p>
+    </div>
+    <div class="item" data-f="meal" data-area="shibuya">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E6%9C%88%E5%B3%B6%E3%82%82%E3%82%93%E3%81%98%E3%82%83%20%E3%81%8A%E3%81%93%E3%81%92%20%E6%B8%8B%E8%B0%B7%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA" target="_blank" rel="noopener" title="구글 지도에서 열기">月島もんじゃ おこげ 渋谷</a></h4><span class="pill gray">4.9</span></div>
+      <p class="meta">시부야 · 몬자야키 · ¥2,000~3,000</p>
+    </div>
+    <div class="item" data-f="meal" data-area="shibuya">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=Suage%20%E6%B8%8B%E8%B0%B7%E5%BA%97" target="_blank" rel="noopener" title="구글 지도에서 열기">스아게 시부야점</a></h4><span class="pill gray">시부야</span></div>
+      <p class="meta">스프카레</p>
+    </div>
+    <div class="item" data-f="meal" data-area="shibuya">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9C%88%E5%B3%B6%E3%82%82%E3%82%93%E3%81%98%E3%82%83%20%E3%81%8F%E3%81%86%E3%82%84%20%E6%B8%8B%E8%B0%B7" target="_blank" rel="noopener" title="구글 지도에서 열기">츠키시마 몬자 쿠우야 시부야</a></h4><span class="pill gray">시부야</span></div>
+      <p class="meta">몬자야키</p>
+    </div>
+    </div>
+    <div class="fgroup" data-g="cafe">
+      <h4 class="fsub">☕ 카페 · 모닝<b>12</b></h4>
+    <div class="item" data-f="cafe" data-area="shibuya">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E7%8C%BF%E7%94%B0%E5%BD%A6%E7%8F%88%E7%90%B2%20JR%E6%B8%8B%E8%B0%B7%E6%96%B0%E5%8D%97%E6%94%B9%E6%9C%AD%20Tall" target="_blank" rel="noopener" title="구글 지도에서 열기">猿田彦珈琲 JR渋谷新南改札 Tall</a></h4><span class="pill">도보 1분</span></div>
+      <p class="meta">숙소 바로 옆 · 渋谷3-29-2 JR渋谷新南ビル · 07:00–22:30 (LO 22:00 · 모닝 07:00–11:00) · 버터토스트·뺑오쇼콜라 모닝세트 ¥600~ · 45석 · 전철 타기 직전 들르기 좋습니다</p>
+    </div>
+    <div class="item" data-f="cafe" data-area="shibuya">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=WHITE%20GLASS%20COFFEE%20%E6%B8%8B%E8%B0%B7" target="_blank" rel="noopener" title="구글 지도에서 열기">WHITE GLASS COFFEE</a></h4><span class="pill">도보 5분</span></div>
+      <p class="meta">숙소 도보 5분 · 桜丘町23-18 · 08:00–20:00 (모닝 08:00–10:00) · 로스터리 카페 · 두꺼운 식빵+스크램블에그·베이컨 모닝 플레이트 ¥1,760</p>
+    </div>
+    <div class="item" data-f="cafe" data-area="shibuya">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=BUY%20ME%20STAND%20%E6%B8%8B%E8%B0%B7" target="_blank" rel="noopener" title="구글 지도에서 열기">BUY ME STAND</a></h4><span class="pill">도보 6분</span></div>
+      <p class="meta">숙소 도보 6분 · 東1-31-19 マンション並木橋 202 (나미키바시) · 08:00–17:00 (모닝 08:00–10:00) · 아메리칸 다이너 감성 · 그릴 치즈 샌드위치·토스트 브런치 ¥600~1,500</p>
+    </div>
+    <div class="item" data-f="cafe" data-area="shibuya">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E3%82%B3%E3%83%A1%E3%83%80%E7%8F%88%E7%90%B2%E5%BA%97%20%E6%B8%8B%E8%B0%B7%E5%AE%AE%E7%9B%8A%E5%9D%82%E4%B8%8A%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E6%B8%8B%E8%B0%B71-14" target="_blank" rel="noopener" title="구글 지도에서 열기">コメダ珈琲店 渋谷宮益坂上店</a></h4><span class="pill gray">토스트 무료</span></div>
+      <p class="meta">음료 주문 시 모닝 세트 · ~11:00 · 시부야 미야마스자카우에</p>
+    </div>
+    <div class="item" data-f="cafe" data-area="shibuya">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Onigily%20Cafe%20%E4%BB%A3%E3%80%85%E6%9C%A8%E5%85%AC%E5%9C%92%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E5%AF%8C%E3%83%B6%E8%B0%B71-46" target="_blank" rel="noopener" title="구글 지도에서 열기">Onigily Cafe 代々木公園</a></h4><span class="pill gray">700엔~</span></div>
+      <p class="meta">오니기리 · 11:30까지</p>
+    </div>
+    <div class="item" data-f="cafe" data-area="shibuya">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E3%83%A2%E3%82%B9%E3%83%90%E3%83%BC%E3%82%AC%E3%83%BC%20%E6%B8%8B%E8%B0%B7%E9%81%93%E7%8E%84%E5%9D%82%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E9%81%93%E7%8E%84%E5%9D%822-29" target="_blank" rel="noopener" title="구글 지도에서 열기">モスバーガー 渋谷道玄坂店</a></h4><span class="pill gray">460엔~</span></div>
+      <p class="meta">아사모스 플레이트 · ~10:30</p>
+    </div>
+    <div class="item" data-f="cafe" data-area="shibuya">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E5%90%89%E9%87%8E%E5%AE%B6%20%E6%B8%8B%E8%B0%B7%E9%81%93%E7%8E%84%E5%9D%82%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E9%81%93%E7%8E%84%E5%9D%822-28" target="_blank" rel="noopener" title="구글 지도에서 열기">吉野家 渋谷道玄坂店</a></h4><span class="pill gray">567엔</span></div>
+      <p class="meta">햄에그 규 고바치 · 4:00–11:00</p>
+    </div>
+    <div class="item" data-f="cafe" data-area="shibuya">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E5%90%8D%E4%BB%A3%20%E5%AF%8C%E5%A3%AB%E3%81%9D%E3%81%B0%20%E6%B8%8B%E8%B0%B7%E6%9D%B1%E5%8F%A3%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E6%B8%8B%E8%B0%B71-24" target="_blank" rel="noopener" title="구글 지도에서 열기">名代 富士そば 渋谷東口店</a></h4><span class="pill gray">470엔</span></div>
+      <p class="meta">아침 소바 · 5:00–10:00</p>
+    </div>
+    <div class="item" data-f="cafe" data-area="shibuya">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Cassette%20Tape%20Cafe%20CASSE%20%E6%B8%8B%E8%B0%B7%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA" target="_blank" rel="noopener" title="구글 지도에서 열기">Cassette Tape Cafe CASSE Shibuya</a></h4><span class="pill gray">4.7</span></div>
+      <p class="meta">시부야 · 카페 · ¥2,000~3,000</p>
+    </div>
+    <div class="item" data-f="cafe" data-area="shibuya">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E3%83%96%E3%83%AB%E3%83%BC%E3%83%9C%E3%83%88%E3%83%AB%E3%82%B3%E3%83%BC%E3%83%92%E3%83%BC%20%E6%B8%8B%E8%B0%B7%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA" target="_blank" rel="noopener" title="구글 지도에서 열기">ブルーボトルコーヒー 渋谷</a></h4><span class="pill gray">4.6</span></div>
+      <p class="meta">시부야 · 카페</p>
+    </div>
+    <div class="item" data-f="cafe" data-area="shibuya">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E3%83%86%E3%82%B3%E3%83%8A%E3%83%99%E3%83%BC%E3%82%B0%E3%83%AB%E3%83%AF%E3%83%BC%E3%82%AF%E3%82%B9%20%E4%BB%A3%E3%80%85%E6%9C%A8%E4%B8%8A%E5%8E%9F%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA" target="_blank" rel="noopener" title="구글 지도에서 열기">テコナベーグルワークス</a></h4><span class="pill gray">4.2</span></div>
+      <p class="meta">베이글 · 代々木上原</p>
+    </div>
+    <div class="item" data-f="cafe" data-area="shibuya">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=5%20CROSSTIES%20COFFEE%20%E6%B8%8B%E8%B0%B7" target="_blank" rel="noopener" title="구글 지도에서 열기">5 CROSSTIES COFFEE</a></h4><span class="pill gray">시부야</span></div>
+      <p class="meta">카페 · 스크램블 뷰</p>
+    </div>
+    </div>
+    <div class="fgroup" data-g="sweet">
+      <h4 class="fsub">🍰 디저트<b>2</b></h4>
+    <div class="item" data-f="sweet" data-area="shibuya">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BC%81%E6%89%8D%E5%A4%A9%20%E6%B8%8B%E8%B0%B7%E3%83%9E%E3%83%BC%E3%82%AF%E3%82%B7%E3%83%86%E3%82%A3" target="_blank" rel="noopener" title="구글 지도에서 열기">벤자이텐 시부야 도큐 푸드쇼점</a></h4><span class="pill gray">시부야</span></div>
+      <p class="meta">과일 다이후쿠</p>
+    </div>
+    <div class="item" data-f="sweet" data-area="shibuya">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%A1%E3%82%BE%E3%83%B3%E3%82%AF%E3%83%AC%E3%83%BC%E3%83%97%20%E6%B8%8B%E8%B0%B7%20%E5%AE%87%E7%94%B0%E5%B7%9D%E7%94%BA" target="_blank" rel="noopener" title="구글 지도에서 열기">메종 크레페</a></h4><span class="pill gray">시부야 우다가와초</span></div>
+      <p class="meta">크레페</p>
+    </div>
+    </div>
+  </div>
+  <div class="card fcard" data-area="harajuku">
+    <div class="top"><h3 class="title">📍 하라주쿠 · 오모테산도</h3><span class="pill fcount">7곳</span></div>
+    <p class="note" style="margin-top:2px">시부야에서 JR 2정거장 또는 도보 20분. 12/26 오후 동선.</p>
+    <div class="fgroup" data-g="meal">
+      <h4 class="fsub">🍽 식사<b>1</b></h4>
+    <div class="item" data-f="meal" data-area="harajuku">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%AC%E3%83%83%E3%83%89%E3%83%AD%E3%83%83%E3%82%AF%20%E5%8E%9F%E5%AE%BF" target="_blank" rel="noopener" title="구글 지도에서 열기">레드락 하라주쿠</a></h4><span class="pill gray">하라주쿠</span></div>
+      <p class="meta">스테이크동</p>
+    </div>
+    </div>
+    <div class="fgroup" data-g="cafe">
+      <h4 class="fsub">☕ 카페 · 모닝<b>4</b></h4>
+    <div class="item" data-f="cafe" data-area="harajuku">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=neel%20%E7%A5%9E%E5%AE%AE%E5%89%8D%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E7%A5%9E%E5%AE%AE%E5%89%8D" target="_blank" rel="noopener" title="구글 지도에서 열기">neel 神宮前</a></h4><span class="pill gray">4.1</span></div>
+      <p class="meta">神宮前 · 카페</p>
+    </div>
+    <div class="item" data-f="cafe" data-area="harajuku">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=THE%20ROASTERY%20BY%20NOZY%20COFFEE%20%E5%8E%9F%E5%AE%BF%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E7%A5%9E%E5%AE%AE%E5%89%8D" target="_blank" rel="noopener" title="구글 지도에서 열기">THE ROASTERY BY NOZY COFFEE</a></h4><span class="pill gray">4.3</span></div>
+      <p class="meta">로스터리 · 原宿</p>
+    </div>
+    <div class="item" data-f="cafe" data-area="harajuku">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=CIBI%20corner%20store%20%E5%8C%97%E5%8F%82%E9%81%93%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA" target="_blank" rel="noopener" title="구글 지도에서 열기">CIBI corner store 北参道</a></h4><span class="pill gray">4.2</span></div>
+      <p class="meta">잡화+카페 · 北参道</p>
+    </div>
+    <div class="item" data-f="cafe" data-area="harajuku">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=Aoyama%20Flower%20Market%20Green%20House%20%E8%A1%A8%E5%8F%82%E9%81%93" target="_blank" rel="noopener" title="구글 지도에서 열기">Aoyama Flower Market Green House</a></h4><span class="pill gray">오모테산도</span></div>
+      <p class="meta">카페 · 생일 플레이트</p>
+    </div>
+    </div>
+    <div class="fgroup" data-g="sweet">
+      <h4 class="fsub">🍰 디저트<b>2</b></h4>
+    <div class="item" data-f="sweet" data-area="harajuku">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F%E3%83%99%E3%83%BC%E3%82%AB%E3%83%AA%E3%83%BC%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E7%A5%9E%E5%AE%AE%E5%89%8D4-30-3%20%E6%9D%B1%E6%80%A5%E3%83%97%E3%83%A9%E3%82%B6%E8%A1%A8%E5%8F%82%E9%81%93%20%E3%82%AA%E3%83%A2%E3%82%AB%E3%83%89%203F" target="_blank" rel="noopener" title="구글 지도에서 열기">ちいかわベーカリー</a></h4><span class="pill gray">4.7</span></div>
+      <p class="meta">하라주쿠 오모카도 3F · 11:00–20:00(막입장 19:30) · 15:00 이후 자유입장</p>
+    </div>
+    <div class="item" data-f="sweet" data-area="harajuku">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E3%83%9E%E3%83%AA%E3%82%AA%E3%83%B3%E3%82%AF%E3%83%AC%E3%83%BC%E3%83%97%20%E5%8E%9F%E5%AE%BF%E7%AB%B9%E4%B8%8B%E9%80%9A%E3%82%8A%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E7%A5%9E%E5%AE%AE%E5%89%8D1-6" target="_blank" rel="noopener" title="구글 지도에서 열기">マリオンクレープ 原宿竹下通り店</a></h4><span class="pill gray">4.0</span></div>
+      <p class="meta">하라주쿠 · 크레페</p>
+    </div>
+    </div>
+  </div>
+  <div class="card fcard" data-area="shinjuku">
+    <div class="top"><h3 class="title">📍 신주쿠 · 신오쿠보</h3><span class="pill fcount">9곳</span></div>
+    <p class="note" style="margin-top:2px">12/25 점심 후보와 12/26 저녁 뒤 한 잔까지.</p>
+    <div class="fgroup" data-g="meal">
+      <h4 class="fsub">🍽 식사<b>7</b></h4>
+    <div class="item" data-f="meal" data-area="shinjuku">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%89%E3%83%BC%E3%82%81%E3%82%93%20%E3%81%9A%E3%82%93%E3%81%A9%E3%81%86%E5%B1%8B%20%E6%96%B0%E5%AE%BF" target="_blank" rel="noopener" title="구글 지도에서 열기">라멘 존도야 신주쿠</a></h4><span class="pill gray">신주쿠</span></div>
+      <p class="meta">라멘</p>
+    </div>
+    <div class="item" data-f="meal" data-area="shinjuku">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=Garden%20House%20Shinjuku" target="_blank" rel="noopener" title="구글 지도에서 열기">Garden House Shinjuku</a></h4><span class="pill gray">신주쿠</span></div>
+      <p class="meta">레스토랑·카페 · 생일 플레이트</p>
+    </div>
+    <div class="item" data-f="meal" data-area="shinjuku">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%B0%E5%AE%BF%20%E7%84%BC%E8%82%89%20%E5%92%8C%E7%89%9B" target="_blank" rel="noopener" title="구글 지도에서 열기">소우이 마력</a></h4><span class="pill gray">신주쿠</span></div>
+      <p class="meta">야키니쿠</p>
+    </div>
+    <div class="item" data-f="meal" data-area="shinjuku">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E3%81%8B%E3%81%8D%E3%81%A0%E9%AE%A8%20%E6%96%B0%E5%AE%BF%E7%B7%8F%E6%9C%AC%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E4%BB%A3%E3%80%85%E6%9C%A82-2-1%20%E5%B0%8F%E7%94%B0%E6%80%A5%E3%83%9B%E3%83%86%E3%83%AB%E3%82%BB%E3%83%B3%E3%83%81%E3%83%A5%E3%83%AA%E3%83%BC%E3%82%B5%E3%82%B6%E3%83%B3%E3%82%BF%E3%83%AF%E3%83%BC19F" target="_blank" rel="noopener" title="구글 지도에서 열기">かきだ鮨 新宿総本店 · Sushi Kakida 신주쿠</a></h4><span class="pill gray">12/25 점심 후보</span></div>
+      <p class="meta">신주쿠 오다큐 호텔 센추리 서던타워 19F · 오마카세(리필) · 매일 12:00–23:00 (점심 12:00/14:00, 저녁 19:00/21:30) · <b>메모: 12/25 점심 유동 후보 · TableCheck 예약 필요(아직 확정 아님) · 카운터 점심 ¥12,000 / 저녁 ¥15,000 (1음료·서비스료 10% 별도)</b></p>
+    </div>
+    <div class="item" data-f="meal" data-area="shinjuku">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E3%81%99%E3%81%97%E5%87%A6%20%E5%BF%97%E3%81%92%E3%82%8B%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E8%88%9F%E7%94%BA15" target="_blank" rel="noopener" title="구글 지도에서 열기">すし処 志げる · 스시 도코로 시게루</a></h4><span class="pill gray">빕구르망</span></div>
+      <p class="meta">신주쿠구 후나마치 15 1F (아케보노바시역 A1 1분) · 에도마에 오마카세 · 매일 17:00–23:00 (점심 휴무) · <b>메모: 미슐랭 빕구르망 · ¥8,000–¥9,999 · 전화/대행 예약 필요(최근 예약 누락 후기 주의)</b></p>
+    </div>
+    <div class="item" data-f="meal" data-area="shinjuku">
       <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%99%E3%81%97%E9%96%80%20%E6%96%B0%E5%AE%BF" target="_blank" rel="noopener" title="구글 지도에서 열기">스시몬 신주쿠</a></h4><span class="pill gray">신주쿠</span></div>
       <p class="meta">카이센동·초밥</p>
     </div>    </div>
@@ -1247,39 +1337,300 @@ body.lock{overflow:hidden}
     <h3 class="title">🍶 이자카야 · 바 · 중식</h3>
     <p class="note" style="margin-top:2px">9곳 · 이자카야 · 바 · 중식 후보. 늦게까지 여는 곳이 많아 저녁 뒤 한 잔으로 쓰기 좋습니다.</p>
     <div style="margin-top:12px">
-    <div class="item" data-f="meal">
+    <div class="item" data-f="meal" data-area="shinjuku">
       <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E5%87%BA%E9%9B%B2%20%E6%96%B0%E5%AE%BF%20%E5%B1%85%E9%85%92%E5%B1%8B%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA" target="_blank" rel="noopener" title="구글 지도에서 열기">出雲 新宿</a></h4><span class="pill gray">4.8</span></div>
       <p class="meta">신주쿠 · 이자카야 · ¥2,000~3,000</p>
     </div>
-    <div class="item" data-f="meal">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E3%83%AF%E3%82%A4%E3%83%B3%E9%85%92%E5%A0%B4UiUi%20%E6%9D%B1%E4%BA%AC" target="_blank" rel="noopener" title="구글 지도에서 열기">ワイン酒場UiUi</a></h4><span class="pill gray">3.7</span></div>
-      <p class="meta">모던 이자카야·와인 · ¥4,000~8,000</p>
     </div>
-    <div class="item" data-f="meal">
+    <div class="fgroup" data-g="cafe">
+      <h4 class="fsub">☕ 카페 · 모닝<b>2</b></h4>
+    <div class="item" data-f="cafe" data-area="shinjuku">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E3%82%84%E3%82%88%E3%81%84%E8%BB%92%20%E6%96%B0%E5%AE%BF%E9%9D%96%E5%9B%BD%E9%80%9A%E3%82%8A%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E6%AD%8C%E8%88%9E%E4%BC%8E%E7%94%BA1-6" target="_blank" rel="noopener" title="구글 지도에서 열기">やよい軒 新宿靖国通り店</a></h4><span class="pill gray">440엔~</span></div>
+      <p class="meta">아침 정식 · 신주쿠 야스쿠니도리</p>
+    </div>
+    <div class="item" data-f="cafe" data-area="shinjuku">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=Morning%20Park%20Cafe%20%E6%96%B0%E5%A4%A7%E4%B9%85%E4%BF%9D" target="_blank" rel="noopener" title="구글 지도에서 열기">Morning Park Cafe</a></h4><span class="pill gray">신오쿠보</span></div>
+      <p class="meta">카페 · 2026-11-06 오픈, 아침 7시부터</p>
+    </div>
+    </div>
+  </div>
+  <div class="card fcard" data-area="ikebukuro">
+    <div class="top"><h3 class="title">📍 이케부쿠로</h3><span class="pill fcount">5곳</span></div>
+    <p class="note" style="margin-top:2px">12/25 오전 세이부·애니메이트 동선에서 바로.</p>
+    <div class="fgroup" data-g="meal">
+      <h4 class="fsub">🍽 식사<b>4</b></h4>
+    <div class="item" data-f="meal" data-area="ikebukuro">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%E4%BA%8C%E9%83%8E%20%E6%B1%A0%E8%A2%8B%E6%9D%B1%E5%8F%A3%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E8%B1%8A%E5%B3%B6%E5%8C%BA" target="_blank" rel="noopener" title="구글 지도에서 열기">ラーメン二郎 池袋東口店</a></h4><span class="pill gray">3.8</span></div>
+      <p class="meta">이케부쿠로 · 라멘</p>
+    </div>
+    <div class="item" data-f="meal" data-area="ikebukuro">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E9%BA%BA%E5%87%A6%20%E8%8A%B1%E7%94%B0%20%E6%B1%A0%E8%A2%8B%E5%BA%97" target="_blank" rel="noopener" title="구글 지도에서 열기">麺処 花田 池袋店</a></h4><span class="pill gray">3.73</span></div>
+      <p class="meta">東池袋1-23-8 · 진한 미소라멘 · 동쪽 출구에서 선샤인시티·애니메이트 가는 길 · <b>메모: 타베로그 3.73 · 12/25 점심 옵션 · 줄 서는 집이라 11:30 이전이 낫습니다</b></p>
+    </div>
+    <div class="item" data-f="meal" data-area="ikebukuro">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E6%9D%BE%E9%87%8E%E5%AF%BF%E3%81%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E8%B1%8A%E5%B3%B6%E5%8C%BA%E5%8D%97%E9%95%B7%E5%B4%8E2-16-12" target="_blank" rel="noopener" title="구글 지도에서 열기">松野寿し · 마츠노 스시</a></h4><span class="pill gray">8석 · 현금만</span></div>
+      <p class="meta">도시마구 미나미나가사키 2-16-12 (시이나마치역 6분) · 에도마에 오마카세 · 월·화·목·금·토 17:00–21:30 / 일 12:00–13:30, 17:00–21:30 (수 휴무) · <b>메모: 미슐랭 빕구르망 8석 · ¥5,500–¥14,999 · 일본어 전화 예약 전용 · 현금만 가능</b></p>
+    </div>
+    <div class="item" data-f="meal" data-area="ikebukuro">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E3%81%99%E3%81%97%E3%81%96%E3%82%93%E3%81%BE%E3%81%84%20%E6%B1%A0%E8%A2%8B%E6%9D%B1%E5%8F%A3%E5%BA%97" target="_blank" rel="noopener" title="구글 지도에서 열기">すしざんまい 池袋東口店</a></h4><span class="pill gray">11:00~</span></div>
+      <p class="meta">南池袋1-27-8 · 세이부 바로 옆·동쪽 출구 도보 3분 · 연중무휴 · 스시·카이센동 · <b>메모: 예약 없이 들르기 좋은 곳 · 12/25 점심 옵션</b></p>
+    </div>
+    </div>
+    <div class="fgroup" data-g="cafe">
+      <h4 class="fsub">☕ 카페 · 모닝<b>1</b></h4>
+    <div class="item" data-f="cafe" data-area="ikebukuro">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Ralph%27s%20Coffee%20%E8%A5%BF%E6%AD%A6%E6%B1%A0%E8%A2%8B%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener" title="구글 지도에서 열기">ラルフズ コーヒー 西武池袋本店</a></h4><span class="pill gray">10:00–20:00</span></div>
+      <p class="meta">南池袋1-28-1 세이부 이케부쿠로 본점 6F · 영업은 백화점 시간 기준 · 키쉬 플레이트 ¥1,540~ · 브라우니 · 이케부쿠로 한정 캬라멜 피칸 라떼 ¥880 · <b>메모: 10:00 첫 타임이 한산 · 세이부 쇼핑과 같은 건물</b></p>
+    </div>
+    </div>
+  </div>
+  <div class="card fcard" data-area="west">
+    <div class="top"><h3 class="title">📍 에비스 · 다이칸야마 · 나카메구로</h3><span class="pill fcount">5곳</span></div>
+    <p class="note" style="margin-top:2px">러닝 코스 2와 이어지는 쪽. 숙소에서 한 정거장.</p>
+    <div class="fgroup" data-g="meal">
+      <h4 class="fsub">🍽 식사<b>2</b></h4>
+    <div class="item" data-f="meal" data-area="west">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=Ramen%20Jazzy%20Beats%20%E4%B8%AD%E7%9B%AE%E9%BB%92" target="_blank" rel="noopener" title="구글 지도에서 열기">Ramen Jazzy Beats</a></h4><span class="pill gray">나카메구로</span></div>
+      <p class="meta">라멘</p>
+    </div>
+    <div class="item" data-f="meal" data-area="west">
       <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Ebisu%20Stand%20Fuji%20%E6%9D%B1%E4%BA%AC" target="_blank" rel="noopener" title="구글 지도에서 열기">Ebisu Stand Fuji</a></h4><span class="pill gray">4.5</span></div>
       <p class="meta">에비스 · 이자카야 · ¥2,000~3,000</p>
     </div>
-    <div class="item" data-f="meal">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=CHOW%20CHOW%20%E6%B8%8B%E8%B0%B7%20%E3%83%AF%E3%82%A4%E3%83%B3%E3%83%90%E3%83%BC" target="_blank" rel="noopener" title="구글 지도에서 열기">CHOW CHOW 시부야</a></h4><span class="pill gray">시부야</span></div>
-      <p class="meta">와인바</p>
     </div>
-    <div class="item" data-f="meal">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=Music%20Bar%20Lion%20%E6%B8%8B%E8%B0%B7" target="_blank" rel="noopener" title="구글 지도에서 열기">Music Bar Lion 시부야</a></h4><span class="pill gray">시부야</span></div>
-      <p class="meta">뮤직바</p>
+    <div class="fgroup" data-g="cafe">
+      <h4 class="fsub">☕ 카페 · 모닝<b>3</b></h4>
+    <div class="item" data-f="cafe" data-area="west">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=Starbucks%20Reserve%20Roastery%20Tokyo" target="_blank" rel="noopener" title="구글 지도에서 열기">스타벅스 리저브 로스터리 도쿄</a></h4><span class="pill gray">나카메구로·메구로강변</span></div>
+      <p class="meta">카페</p>
     </div>
-    <div class="item" data-f="meal">
+    <div class="item" data-f="cafe" data-area="west">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%8C%BF%E7%94%B0%E5%BD%A6%E7%8F%88%E7%90%B2%20%E6%81%B5%E6%AF%94%E5%AF%BF%20%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener" title="구글 지도에서 열기">사루타히코 커피 에비스 본점</a></h4><span class="pill gray">에비스</span></div>
+      <p class="meta">카페 · 티라미수</p>
+    </div>
+    <div class="item" data-f="cafe" data-area="west">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%8F%88%E7%90%B2%E5%AE%B6%E6%97%8F%20%E6%81%B5%E6%AF%94%E5%AF%BF" target="_blank" rel="noopener" title="구글 지도에서 열기">커피가족(珈琲家族) 에비스</a></h4><span class="pill gray">에비스</span></div>
+      <p class="meta">킷사텐 · 아침 7시 오픈</p>
+    </div>
+    </div>
+  </div>
+  <div class="card fcard" data-area="ginza">
+    <div class="top"><h3 class="title">📍 긴자 · 마루노우치 · 도쿄역 · 쓰키지</h3><span class="pill fcount">12곳</span></div>
+    <p class="note" style="margin-top:2px">이번 동선 밖. 12/27 오전에 여유가 있으면.</p>
+    <div class="fgroup" data-g="meal">
+      <h4 class="fsub">🍽 식사<b>6</b></h4>
+    <div class="item" data-f="meal" data-area="ginza">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%80%E3%81%8E%E3%81%A8%E3%82%AA%E3%83%AA%E3%83%BC%E3%83%96%20%E9%8A%80%E5%BA%A7" target="_blank" rel="noopener" title="구글 지도에서 열기">무기토 올리브 긴자</a></h4><span class="pill gray">긴자</span></div>
+      <p class="meta">라멘 · 이번 동선 밖</p>
+    </div>
+    <div class="item" data-f="meal" data-area="ginza">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B2%B9%E3%81%9D%E3%81%B0%20%E9%8A%80%E5%BA%A7%E7%B5%84" target="_blank" rel="noopener" title="구글 지도에서 열기">아부라소바 긴자구미</a></h4><span class="pill gray">긴자</span></div>
+      <p class="meta">라멘 · 이번 동선 밖</p>
+    </div>
+    <div class="item" data-f="meal" data-area="ginza">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Apollo%20Ginza" target="_blank" rel="noopener" title="구글 지도에서 열기">The Apollo Ginza</a></h4><span class="pill gray">긴자</span></div>
+      <p class="meta">레스토랑 · 생일 플레이트 · 이번 동선 밖</p>
+    </div>
+    <div class="item" data-f="meal" data-area="ginza">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A4%E3%83%9E%E3%82%AB%E3%83%84%20%E9%8A%80%E5%BA%A7%E5%BA%97" target="_blank" rel="noopener" title="구글 지도에서 열기">이마카츠 긴자점</a></h4><span class="pill gray">긴자</span></div>
+      <p class="meta">돈카츠 · 닭안심튀김 · 이번 동선 밖</p>
+    </div>
+    <div class="item" data-f="meal" data-area="ginza">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=YAKINIKU%20INOUE%20GINZA" target="_blank" rel="noopener" title="구글 지도에서 열기">INOUE GINZA</a></h4><span class="pill gray">긴자</span></div>
+      <p class="meta">야키니쿠 · 점심 스테키동 · 이번 동선 밖</p>
+    </div>
+    <div class="item" data-f="meal" data-area="ginza">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=GINZA%20SIX%20%E3%81%A4%E3%81%8D%E3%82%84" target="_blank" rel="noopener" title="구글 지도에서 열기">긴자식스 츠키야</a></h4><span class="pill gray">긴자</span></div>
+      <p class="meta">명란밥 식당 · 이번 동선 밖</p>
+    </div>
+    </div>
+    <div class="fgroup" data-g="cafe">
+      <h4 class="fsub">☕ 카페 · 모닝<b>5</b></h4>
+    <div class="item" data-f="cafe" data-area="ginza">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E3%81%A4%E3%81%98%E7%94%B0%20%E6%97%A5%E6%9C%AC%E6%A9%8B%E4%BA%BA%E5%BD%A2%E7%94%BA%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%AD%E5%A4%AE%E5%8C%BA%E6%97%A5%E6%9C%AC%E6%A9%8B%E4%BA%BA%E5%BD%A2%E7%94%BA" target="_blank" rel="noopener" title="구글 지도에서 열기">つじ田 日本橋人形町</a></h4><span class="pill gray">650엔</span></div>
+      <p class="meta">아침 중화소바 · 매일 7:00–10:30 · 니혼바시 인형정 — 이번 동선 밖</p>
+    </div>
+    <div class="item" data-f="cafe" data-area="ginza">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E7%AF%89%E5%9C%B0%E6%9C%AC%E9%A1%98%E5%AF%BA%E3%82%AB%E3%83%95%E3%82%A7%20Tsumugi%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%AD%E5%A4%AE%E5%8C%BA%E7%AF%89%E5%9C%B03-15-1" target="_blank" rel="noopener" title="구글 지도에서 열기">築地本願寺カフェ Tsumugi</a></h4><span class="pill gray">2,640엔</span></div>
+      <p class="meta">18품 아침밥 · 8:00–10:00 · 쓰키지 — 이번 동선 밖</p>
+    </div>
+    <div class="item" data-f="cafe" data-area="ginza">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=bills%20%E9%8A%80%E5%BA%A7" target="_blank" rel="noopener" title="구글 지도에서 열기">Bills 긴자</a></h4><span class="pill gray">긴자</span></div>
+      <p class="meta">브런치 카페 · 이번 동선 밖</p>
+    </div>
+    <div class="item" data-f="cafe" data-area="ginza">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%A1%E3%83%AB%E3%83%98%E3%83%B3%20%E9%8A%80%E5%BA%A7%E4%B8%89%E8%B6%8A" target="_blank" rel="noopener" title="구글 지도에서 열기">메르헨 긴자 미쓰코시</a></h4><span class="pill gray">긴자</span></div>
+      <p class="meta">샌드위치 · 이번 동선 밖</p>
+    </div>
+    <div class="item" data-f="cafe" data-area="ginza">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%8A%80%E5%BA%A7%E3%82%A6%E3%82%A8%E3%82%B9%E3%83%88%20%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener" title="구글 지도에서 열기">긴자 웨스트</a></h4><span class="pill gray">긴자(추정)</span></div>
+      <p class="meta">카페·케이크 · 이번 동선 밖</p>
+    </div>
+    </div>
+    <div class="fgroup" data-g="sweet">
+      <h4 class="fsub">🍰 디저트<b>1</b></h4>
+    <div class="item" data-f="sweet" data-area="ginza">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%8A%80%E5%BA%A7%E4%B8%89%E8%B6%8A%20%E3%83%8E%E3%83%AF%E3%83%BB%E3%83%89%E3%82%A5%E3%83%BB%E3%83%96%E3%83%BC%E3%83%AB" target="_blank" rel="noopener" title="구글 지도에서 열기">긴자 미쓰코시 지하 식품관 누아 드 뵈르</a></h4><span class="pill gray">긴자</span></div>
+      <p class="meta">휘낭시에 · 이번 동선 밖</p>
+    </div>
+    </div>
+  </div>
+  <div class="card fcard" data-area="roppongi">
+    <div class="top"><h3 class="title">📍 롯폰기 · 아자부 · 도라노몬 · 도쿄타워</h3><span class="pill fcount">8곳</span></div>
+    <p class="note" style="margin-top:2px">이번 동선 밖. 이동이 길어 대안으로만.</p>
+    <div class="fgroup" data-g="meal">
+      <h4 class="fsub">🍽 식사<b>4</b></h4>
+    <div class="item" data-f="meal" data-area="roppongi">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=ARAMAKI%20%E6%9D%B1%E4%BA%AC%E3%82%BF%E3%83%AF%E3%83%BC%20%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3" target="_blank" rel="noopener" title="구글 지도에서 열기">ARAMAKI</a></h4><span class="pill gray">도쿄타워 근처</span></div>
+      <p class="meta">레스토랑 · 미쉐린 등재 · 이번 동선 밖</p>
+    </div>
+    <div class="item" data-f="meal" data-area="roppongi">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E3%81%A4%E3%81%98%E5%8D%8A%20%E6%9D%B1%E4%BA%AC%E3%83%9F%E3%83%83%E3%83%89%E3%82%BF%E3%82%A6%E3%83%B3%E5%BA%97" target="_blank" rel="noopener" title="구글 지도에서 열기">つじ半 東京ミッドタウン店</a></h4><span class="pill gray">12/26 점심 후보</span></div>
+      <p class="meta">東京都港区赤坂9-7-1 東京ミッドタウン ガレリアB1 · 해산물 돈부리 · 11:00–21:00(LO 20:30) · 오모테산도에서 지하철 1정거장(노기자카역 도보 5분) · <b>메모: 전 지점 예약 불가·워크인 전용 · 실내 대기 가능 · 카드 결제 가능 · 대안 카구라자카점(新宿区神楽坂3-2 山ノ内ビル 1F, 이다바시역, 11:00–21:00) · ¥1,350~¥3,900</b></p>
+    </div>
+    <div class="item" data-f="meal" data-area="roppongi">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E9%AE%A8%20%E4%B8%80%E6%96%B0%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%AF%E5%8C%BA%E8%B5%A4%E5%9D%822-5-6" target="_blank" rel="noopener" title="구글 지도에서 열기">鮨 一新 · Sushi Isshin</a></h4><span class="pill gray">회원 전용</span></div>
+      <p class="meta">미나토구 아카사카 2-5-6 (다메이케산노역 3분) · 초밥 · 평일 17:00–22:00 / 주말 11:30–14:00, 17:00–22:00 · <b>메모: 관동 IT 소프트웨어 건강보험조합 회원 전용 — 일반인 예약 불가</b></p>
+    </div>
+    <div class="item" data-f="meal" data-area="roppongi">
       <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%A6%99%E5%A6%83%E5%9C%92%20%E5%85%AD%E6%9C%AC%E6%9C%A8" target="_blank" rel="noopener" title="구글 지도에서 열기">코이엔(香妃園) 롯폰기</a></h4><span class="pill gray">롯폰기</span></div>
       <p class="meta">중식당 · 1963년부터 영업 · 이번 동선 밖</p>
     </div>
-    <div class="item" data-f="meal">
+    </div>
+    <div class="fgroup" data-g="cafe">
+      <h4 class="fsub">☕ 카페 · 모닝<b>3</b></h4>
+    <div class="item" data-f="cafe" data-area="roppongi">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=LOOPS%20%E3%83%8B%E3%83%A5%E3%82%A6%E3%83%9E%E3%83%B3%E9%AB%98%E8%BC%AA%20LUFTBAUM" target="_blank" rel="noopener" title="구글 지도에서 열기">룹스(LOOPS)</a></h4><span class="pill gray">다카나와</span></div>
+      <p class="meta">레스토랑·카페 · 뉴먼 다카나와 28F · 이번 동선 밖</p>
+    </div>
+    <div class="item" data-f="cafe" data-area="roppongi">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=safu%20%E6%99%BA%E7%BE%8E%E8%A1%93%E9%A4%A8%20%E8%99%8E%E3%83%8E%E9%96%80" target="_blank" rel="noopener" title="구글 지도에서 열기">사푸(safu)</a></h4><span class="pill gray">도라노몬</span></div>
+      <p class="meta">카페·다이닝 · 지미술관 1F · 이번 동선 밖</p>
+    </div>
+    <div class="item" data-f="cafe" data-area="roppongi">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=Comme%27N%20TOKYO%20%E9%BA%BB%E5%B8%83%E5%8F%B0%E3%83%92%E3%83%AB%E3%82%BA" target="_blank" rel="noopener" title="구글 지도에서 열기">Comme&#x27;N TOKYO 아자부다이힐즈점</a></h4><span class="pill gray">아자부다이</span></div>
+      <p class="meta">베이커리 · 생햄 까망베르 샌드위치 · 이번 동선 밖</p>
+    </div>
+    </div>
+    <div class="fgroup" data-g="sweet">
+      <h4 class="fsub">🍰 디저트<b>1</b></h4>
+    <div class="item" data-f="sweet" data-area="roppongi">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B7%E3%83%A7%E3%82%B3%E3%83%A9%E3%83%86%E3%82%A3%E3%82%A8%E3%83%BB%E3%82%A8%E3%83%AA%E3%82%AB%20%E7%99%BD%E9%87%91%E5%8F%B0" target="_blank" rel="noopener" title="구글 지도에서 열기">쇼콜라티에 에리카</a></h4><span class="pill gray">시로카네다이</span></div>
+      <p class="meta">초콜릿 전문점 · 이번 동선 밖</p>
+    </div>
+    </div>
+  </div>
+  <div class="card fcard" data-area="etc">
+    <div class="top"><h3 class="title">📍 기치조지 · 야나카 · 아사쿠사 · 기타</h3><span class="pill fcount">10곳</span></div>
+    <p class="note" style="margin-top:2px">기치조지·야나카·아사쿠사·아키하바라·우에노 등. 이번 동선 밖.</p>
+    <div class="fgroup" data-g="meal">
+      <h4 class="fsub">🍽 식사<b>5</b></h4>
+    <div class="item" data-f="meal" data-area="etc">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%89%9B%E3%82%AB%E3%83%84%20%E4%BA%AC%E9%83%BD%E5%8B%9D%E7%89%9B%20%E9%8E%8C%E5%80%89" target="_blank" rel="noopener" title="구글 지도에서 열기">카츠규 가마쿠라</a></h4><span class="pill gray">가마쿠라</span></div>
+      <p class="meta">규카츠 · 이번 동선 밖</p>
+    </div>
+    <div class="item" data-f="meal" data-area="etc">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E4%BA%AC%E3%83%88%E3%83%B3%E3%83%86%E3%82%AD%20%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7Akiba" target="_blank" rel="noopener" title="구글 지도에서 열기">도쿄 돈테키 요도바시Akiba점</a></h4><span class="pill gray">아키하바라</span></div>
+      <p class="meta">돈테키 정식 · 요도바시Akiba 8F · 이번 동선 밖</p>
+    </div>
+    <div class="item" data-f="meal" data-area="etc">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%84%E3%81%9B%E3%82%84%20%E5%90%89%E7%A5%A5%E5%AF%BA" target="_blank" rel="noopener" title="구글 지도에서 열기">이세야 기치조지</a></h4><span class="pill gray">기치조지</span></div>
+      <p class="meta">야키토리 · 100년 된 가게 · 이번 동선 밖</p>
+    </div>
+    <div class="item" data-f="meal" data-area="etc">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E3%81%99%E3%81%97%E3%82%8F%E3%81%95%E3%81%B3%20%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7Akiba%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E7%A5%9E%E7%94%B0%E8%8A%B1%E5%B2%A1%E7%94%BA1-1" target="_blank" rel="noopener" title="구글 지도에서 열기">すしわさび ヨドバシAkiba店</a></h4><span class="pill gray">4.0</span></div>
+      <p class="meta">아키하바라 요도바시 8F · 초밥·텐푸라 · 11:00–23:00 · 이번 동선 밖</p>
+    </div>
+    <div class="item" data-f="meal" data-area="etc">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%82%E3%81%B8%E3%81%98%20%E4%B8%8A%E9%87%8E%E5%BA%97" target="_blank" rel="noopener" title="구글 지도에서 열기">모헤지 우에노점</a></h4><span class="pill gray">우에노</span></div>
+      <p class="meta">몬자야키 · 이번 동선 밖</p>
+    </div>
+    </div>
+    <div class="fgroup" data-g="cafe">
+      <h4 class="fsub">☕ 카페 · 모닝<b>5</b></h4>
+    <div class="item" data-f="cafe" data-area="etc">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=Boulangerie%20Bistro%20EPEE%20%E5%90%89%E7%A5%A5%E5%AF%BA" target="_blank" rel="noopener" title="구글 지도에서 열기">Boulangerie Bistro EPEE</a></h4><span class="pill gray">기치조지</span></div>
+      <p class="meta">베이커리 비스트로 · 생일 플레이트 · 이번 동선 밖</p>
+    </div>
+    <div class="item" data-f="cafe" data-area="etc">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=Engawa%20Asakusa" target="_blank" rel="noopener" title="구글 지도에서 열기">Engawa Asakusa</a></h4><span class="pill gray">아사쿠사</span></div>
+      <p class="meta">카페·행사 공간 · 로컬 커피 로스터스 행사 · 이번 동선 밖</p>
+    </div>
+    <div class="item" data-f="cafe" data-area="etc">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8F%A4%E6%B0%91%E5%AE%B6%E3%82%AB%E3%83%95%E3%82%A7%20%E8%93%AE%E6%9C%88%20%E8%B0%B7%E4%B8%AD%20%E3%81%AF%E3%81%A1%E3%81%95%E3%82%93%E3%82%8D%E3%81%8F" target="_blank" rel="noopener" title="구글 지도에서 열기">고민가카페 하치산로쿠</a></h4><span class="pill gray">야나카</span></div>
+      <p class="meta">카페·당고 · 이번 동선 밖</p>
+    </div>
+    <div class="item" data-f="cafe" data-area="etc">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%90%E3%83%83%E3%82%AF%E3%82%B9%20%E8%B0%B7%E4%B8%AD%E5%BE%A1%E6%AE%BF%E5%9D%82%E5%BA%97" target="_blank" rel="noopener" title="구글 지도에서 열기">스타벅스 아트갤러리 야나카 고텐자카점</a></h4><span class="pill gray">야나카</span></div>
+      <p class="meta">카페 · 이번 동선 밖</p>
+    </div>
+    <div class="item" data-f="cafe" data-area="etc">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%AB%E3%83%8C%E3%83%AC%E3%83%BB%E3%83%89%E3%83%BB%E3%83%91%E3%83%91%E3%83%B3%20%E8%B0%B7%E4%B8%AD" target="_blank" rel="noopener" title="구글 지도에서 열기">cannele de papin</a></h4><span class="pill gray">야나카긴자</span></div>
+      <p class="meta">까눌레 전문점 · 이번 동선 밖</p>
+    </div>
+    </div>
+  </div>
+  <div class="card fcard" data-area="chain">
+    <div class="top"><h3 class="title">📍 체인 · 지점 미확인</h3><span class="pill fcount">19곳</span></div>
+    <p class="note" style="margin-top:2px">지점을 아직 정하지 않았거나 체인. 방문 전에 지점을 확인하세요.</p>
+    <div class="fgroup" data-g="meal">
+      <h4 class="fsub">🍽 식사<b>13</b></h4>
+    <div class="item" data-f="meal" data-area="chain">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E9%BA%BA%E5%B1%8B%E6%AD%A6%E8%94%B5%20%E6%9D%B1%E4%BA%AC" target="_blank" rel="noopener" title="구글 지도에서 열기">麺屋武蔵</a></h4><span class="pill gray">3.9</span></div>
+      <p class="meta">라멘 · ¥1,000~2,000</p>
+    </div>
+    <div class="item" data-f="meal" data-area="chain">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=SUBA%20VS%20%E6%9D%B1%E4%BA%AC%20%E3%81%9D%E3%81%B0" target="_blank" rel="noopener" title="구글 지도에서 열기">SUBA VS</a></h4><span class="pill gray">4.1</span></div>
+      <p class="meta">소바 · ¥1,000~2,000</p>
+    </div>
+    <div class="item" data-f="meal" data-area="chain">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%8A%E3%81%9D%E3%81%B0%E3%81%AE%E7%94%B2%E8%B3%80%20%E6%9D%B1%E4%BA%AC" target="_blank" rel="noopener" title="구글 지도에서 열기">오소바노 코우카</a></h4><span class="pill gray">지점 미확인</span></div>
+      <p class="meta">소바 · 우니 소바</p>
+    </div>    </div>
+  </div>
+  <div class="card fcard" data-f="meal">
+    <h3 class="title">🍖 돈카츠 · 규카츠 · 스테이크 · 양식</h3>
+    <p class="note" style="margin-top:2px">13곳 · 돈카츠 · 규카츠 · 스테이크 · 양식 후보. 예약이 필요한 곳은 전날까지 자리를 확인하세요.</p>
+    <div style="margin-top:12px">
+    <div class="item" data-f="meal" data-area="chain">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=Tony%27s%20Pizza%20%E6%9D%B1%E4%BA%AC" target="_blank" rel="noopener" title="구글 지도에서 열기">Tony&#x27;s Pizza</a></h4><span class="pill gray">지점 미확인</span></div>
+      <p class="meta">피자 · 1968년부터 영업</p>
+    </div>
+    <div class="item" data-f="meal" data-area="chain">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%82%89%E3%81%A8%E3%83%93%E3%82%B9%E3%83%88%E3%83%AD%20is%20%E6%9D%B1%E4%BA%AC" target="_blank" rel="noopener" title="구글 지도에서 열기">니쿠토비스트로 is</a></h4><span class="pill gray">지점 미확인</span></div>
+      <p class="meta">비스트로</p>
+    </div>    </div>
+  </div>
+  <div class="card fcard" data-f="meal">
+    <h3 class="title">🥩 야키니쿠 · 야키토리</h3>
+    <p class="note" style="margin-top:2px">7곳 · 야키니쿠 · 야키토리 후보. 예약이 필요한 곳은 전날까지 자리를 확인하세요.</p>
+    <div style="margin-top:12px">
+    <div class="item" data-f="meal" data-area="chain">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%AB%E3%83%8A%E3%82%AB%E3%83%AA%20%E6%9D%B1%E4%BA%AC%20%E3%82%8D%E3%81%B0%E3%81%9F%E7%84%BC%E3%81%8D" target="_blank" rel="noopener" title="구글 지도에서 열기">카나카리</a></h4><span class="pill gray">지점 미확인</span></div>
+      <p class="meta">로바타야키</p>
+    </div>
+    <div class="item" data-f="meal" data-area="chain">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%B3%A5%E8%B2%B4%E6%97%8F%20%E6%9D%B1%E4%BA%AC" target="_blank" rel="noopener" title="구글 지도에서 열기">토리키조쿠</a></h4><span class="pill gray">체인</span></div>
+      <p class="meta">야키토리 이자카야</p>
+    </div>    </div>
+  </div>
+  <div class="card fcard" data-f="meal">
+    <h3 class="title">🍣 스시 · 카이센동</h3>
+    <p class="note" style="margin-top:2px">11곳 · 스시 · 카이센동 후보. 오마카세는 예약과 취소 규정을 먼저 확인하세요.</p>
+    <div style="margin-top:12px">
+    <div class="item" data-f="meal" data-area="chain">
+      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E3%83%AF%E3%82%A4%E3%83%B3%E9%85%92%E5%A0%B4UiUi%20%E6%9D%B1%E4%BA%AC" target="_blank" rel="noopener" title="구글 지도에서 열기">ワイン酒場UiUi</a></h4><span class="pill gray">3.7</span></div>
+      <p class="meta">모던 이자카야·와인 · ¥4,000~8,000</p>
+    </div>
+    <div class="item" data-f="meal" data-area="chain">
       <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=Hi-Fi%20Disco%20Bar%20Chaos%20%E6%9D%B1%E4%BA%AC" target="_blank" rel="noopener" title="구글 지도에서 열기">Hi-Fi Disco Bar Chaos</a></h4><span class="pill gray">지점 미확인</span></div>
       <p class="meta">뮤직바</p>
     </div>
-    <div class="item" data-f="meal">
+    <div class="item" data-f="meal" data-area="chain">
       <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%AE%E3%81%A0%E3%81%B4%E3%82%93%20%E6%9D%B1%E4%BA%AC%20%E5%B1%85%E9%85%92%E5%B1%8B" target="_blank" rel="noopener" title="구글 지도에서 열기">노다핀</a></h4><span class="pill gray">지점 미확인</span></div>
       <p class="meta">이자카야</p>
     </div>
-    <div class="item" data-f="meal">
+    <div class="item" data-f="meal" data-area="chain">
       <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8D%9A%E5%A4%9A%20%E7%94%B0%E4%B8%AD%E7%94%B0%20%E6%9D%B1%E4%BA%AC" target="_blank" rel="noopener" title="구글 지도에서 열기">하카타 타나카다</a></h4><span class="pill gray">지점 미확인</span></div>
       <p class="meta">이자카야·해산물</p>
     </div>    </div>
@@ -1288,35 +1639,11 @@ body.lock{overflow:hidden}
     <h3 class="title">🥢 몬자 · 오코노미야키 · 덮밥 · 카레</h3>
     <p class="note" style="margin-top:2px">8곳 · 몬자 · 오코노미야키 · 덮밥 · 카레 후보.</p>
     <div style="margin-top:12px">
-    <div class="item" data-f="meal">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=MOHEJI%20%E6%B8%8B%E8%B0%B7%E3%82%B9%E3%82%AF%E3%83%A9%E3%83%B3%E3%83%96%E3%83%AB%E3%82%B9%E3%82%AF%E3%82%A8%E3%82%A2%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B72-24-12%2012F" target="_blank" rel="noopener" title="구글 지도에서 열기">MOHEJI 渋谷スクランブルスクエア</a></h4><span class="pill gray">12/25 저녁</span></div>
-      <p class="meta">시부야 스크램블스퀘어 12F · 몬자야키 · ¥2,000~3,000 · 11:00–23:00 · <b>메모: 12/25 저녁 유동 후보 · 예약 불가 워크인 — 17:00~17:30 웨이팅 접수 · 저녁 테이블피 ¥400/인(기본 요리 나옴)</b></p>
-    </div>
-    <div class="item" data-f="meal">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E6%9C%88%E5%B3%B6%E3%82%82%E3%82%93%E3%81%98%E3%82%83%20%E3%81%8A%E3%81%93%E3%81%92%20%E6%B8%8B%E8%B0%B7%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA" target="_blank" rel="noopener" title="구글 지도에서 열기">月島もんじゃ おこげ 渋谷</a></h4><span class="pill gray">4.9</span></div>
-      <p class="meta">시부야 · 몬자야키 · ¥2,000~3,000</p>
-    </div>
-    <div class="item" data-f="meal">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=Suage%20%E6%B8%8B%E8%B0%B7%E5%BA%97" target="_blank" rel="noopener" title="구글 지도에서 열기">스아게 시부야점</a></h4><span class="pill gray">시부야</span></div>
-      <p class="meta">스프카레</p>
-    </div>
-    <div class="item" data-f="meal">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9C%88%E5%B3%B6%E3%82%82%E3%82%93%E3%81%98%E3%82%83%20%E3%81%8F%E3%81%86%E3%82%84%20%E6%B8%8B%E8%B0%B7" target="_blank" rel="noopener" title="구글 지도에서 열기">츠키시마 몬자 쿠우야 시부야</a></h4><span class="pill gray">시부야</span></div>
-      <p class="meta">몬자야키</p>
-    </div>
-    <div class="item" data-f="meal">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=GINZA%20SIX%20%E3%81%A4%E3%81%8D%E3%82%84" target="_blank" rel="noopener" title="구글 지도에서 열기">긴자식스 츠키야</a></h4><span class="pill gray">긴자</span></div>
-      <p class="meta">명란밥 식당 · 이번 동선 밖</p>
-    </div>
-    <div class="item" data-f="meal">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%82%E3%81%B8%E3%81%98%20%E4%B8%8A%E9%87%8E%E5%BA%97" target="_blank" rel="noopener" title="구글 지도에서 열기">모헤지 우에노점</a></h4><span class="pill gray">우에노</span></div>
-      <p class="meta">몬자야키 · 이번 동선 밖</p>
-    </div>
-    <div class="item" data-f="meal">
+    <div class="item" data-f="meal" data-area="chain">
       <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%B6%E3%81%A1%E3%81%86%E3%81%BE%E5%B1%8B%20%E6%9D%B1%E4%BA%AC%20%E3%81%8A%E5%A5%BD%E3%81%BF%E7%84%BC%E3%81%8D" target="_blank" rel="noopener" title="구글 지도에서 열기">부치우마야</a></h4><span class="pill gray">지점 미확인</span></div>
       <p class="meta">히로시마식 오코노미야키</p>
     </div>
-    <div class="item" data-f="meal">
+    <div class="item" data-f="meal" data-area="chain">
       <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%B2%E3%81%A4%E3%81%BE%E3%81%B6%E3%81%97%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%82%99%E9%95%B7%20%E6%9D%B1%E4%BA%AC" target="_blank" rel="noopener" title="구글 지도에서 열기">히츠마부시 나고야 빈초</a></h4><span class="pill gray">지점 미확인</span></div>
       <p class="meta">장어덮밥</p>
     </div>    </div>
@@ -1325,224 +1652,33 @@ body.lock{overflow:hidden}
     <h3 class="title">☕ 도쿄 모닝세트 11곳</h3>
     <p class="note" style="margin-top:2px">“도쿄에는 있고 서울에는 없는 모닝 세트”. 앞의 3곳은 숙소(JR East Hotel Mets 시부야)에서 도보 1~6분, 나머지는 숙소에서 걸어갈 수 있는 지점 우선.</p>
     <div style="margin-top:12px">
-    <div class="item" data-f="cafe">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E7%8C%BF%E7%94%B0%E5%BD%A6%E7%8F%88%E7%90%B2%20JR%E6%B8%8B%E8%B0%B7%E6%96%B0%E5%8D%97%E6%94%B9%E6%9C%AD%20Tall" target="_blank" rel="noopener" title="구글 지도에서 열기">猿田彦珈琲 JR渋谷新南改札 Tall</a></h4><span class="pill">도보 1분</span></div>
-      <p class="meta">숙소 바로 옆 · 渋谷3-29-2 JR渋谷新南ビル · 07:00–22:30 (LO 22:00 · 모닝 07:00–11:00) · 버터토스트·뺑오쇼콜라 모닝세트 ¥600~ · 45석 · 전철 타기 직전 들르기 좋습니다</p>
     </div>
-    <div class="item" data-f="cafe">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=WHITE%20GLASS%20COFFEE%20%E6%B8%8B%E8%B0%B7" target="_blank" rel="noopener" title="구글 지도에서 열기">WHITE GLASS COFFEE</a></h4><span class="pill">도보 5분</span></div>
-      <p class="meta">숙소 도보 5분 · 桜丘町23-18 · 08:00–20:00 (모닝 08:00–10:00) · 로스터리 카페 · 두꺼운 식빵+스크램블에그·베이컨 모닝 플레이트 ¥1,760</p>
-    </div>
-    <div class="item" data-f="cafe">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=BUY%20ME%20STAND%20%E6%B8%8B%E8%B0%B7" target="_blank" rel="noopener" title="구글 지도에서 열기">BUY ME STAND</a></h4><span class="pill">도보 6분</span></div>
-      <p class="meta">숙소 도보 6분 · 東1-31-19 マンション並木橋 202 (나미키바시) · 08:00–17:00 (모닝 08:00–10:00) · 아메리칸 다이너 감성 · 그릴 치즈 샌드위치·토스트 브런치 ¥600~1,500</p>
-    </div>
-    <div class="item" data-f="cafe">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E3%81%A4%E3%81%98%E7%94%B0%20%E6%97%A5%E6%9C%AC%E6%A9%8B%E4%BA%BA%E5%BD%A2%E7%94%BA%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%AD%E5%A4%AE%E5%8C%BA%E6%97%A5%E6%9C%AC%E6%A9%8B%E4%BA%BA%E5%BD%A2%E7%94%BA" target="_blank" rel="noopener" title="구글 지도에서 열기">つじ田 日本橋人形町</a></h4><span class="pill gray">650엔</span></div>
-      <p class="meta">아침 중화소바 · 매일 7:00–10:30 · 니혼바시 인형정 — 이번 동선 밖</p>
-    </div>
-    <div class="item" data-f="cafe">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E7%AF%89%E5%9C%B0%E6%9C%AC%E9%A1%98%E5%AF%BA%E3%82%AB%E3%83%95%E3%82%A7%20Tsumugi%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%AD%E5%A4%AE%E5%8C%BA%E7%AF%89%E5%9C%B03-15-1" target="_blank" rel="noopener" title="구글 지도에서 열기">築地本願寺カフェ Tsumugi</a></h4><span class="pill gray">2,640엔</span></div>
-      <p class="meta">18품 아침밥 · 8:00–10:00 · 쓰키지 — 이번 동선 밖</p>
-    </div>
-    <div class="item" data-f="cafe">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E3%82%B3%E3%83%A1%E3%83%80%E7%8F%88%E7%90%B2%E5%BA%97%20%E6%B8%8B%E8%B0%B7%E5%AE%AE%E7%9B%8A%E5%9D%82%E4%B8%8A%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E6%B8%8B%E8%B0%B71-14" target="_blank" rel="noopener" title="구글 지도에서 열기">コメダ珈琲店 渋谷宮益坂上店</a></h4><span class="pill gray">토스트 무료</span></div>
-      <p class="meta">음료 주문 시 모닝 세트 · ~11:00 · 시부야 미야마스자카우에</p>
-    </div>
-    <div class="item" data-f="cafe">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Onigily%20Cafe%20%E4%BB%A3%E3%80%85%E6%9C%A8%E5%85%AC%E5%9C%92%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E5%AF%8C%E3%83%B6%E8%B0%B71-46" target="_blank" rel="noopener" title="구글 지도에서 열기">Onigily Cafe 代々木公園</a></h4><span class="pill gray">700엔~</span></div>
-      <p class="meta">오니기리 · 11:30까지</p>
-    </div>
-    <div class="item" data-f="cafe">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E3%83%A2%E3%82%B9%E3%83%90%E3%83%BC%E3%82%AC%E3%83%BC%20%E6%B8%8B%E8%B0%B7%E9%81%93%E7%8E%84%E5%9D%82%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E9%81%93%E7%8E%84%E5%9D%822-29" target="_blank" rel="noopener" title="구글 지도에서 열기">モスバーガー 渋谷道玄坂店</a></h4><span class="pill gray">460엔~</span></div>
-      <p class="meta">아사모스 플레이트 · ~10:30</p>
-    </div>
-    <div class="item" data-f="cafe">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E3%82%84%E3%82%88%E3%81%84%E8%BB%92%20%E6%96%B0%E5%AE%BF%E9%9D%96%E5%9B%BD%E9%80%9A%E3%82%8A%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E6%AD%8C%E8%88%9E%E4%BC%8E%E7%94%BA1-6" target="_blank" rel="noopener" title="구글 지도에서 열기">やよい軒 新宿靖国通り店</a></h4><span class="pill gray">440엔~</span></div>
-      <p class="meta">아침 정식 · 신주쿠 야스쿠니도리</p>
-    </div>
-    <div class="item" data-f="cafe">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E5%90%89%E9%87%8E%E5%AE%B6%20%E6%B8%8B%E8%B0%B7%E9%81%93%E7%8E%84%E5%9D%82%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E9%81%93%E7%8E%84%E5%9D%822-28" target="_blank" rel="noopener" title="구글 지도에서 열기">吉野家 渋谷道玄坂店</a></h4><span class="pill gray">567엔</span></div>
-      <p class="meta">햄에그 규 고바치 · 4:00–11:00</p>
-    </div>
-    <div class="item" data-f="cafe">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E5%90%8D%E4%BB%A3%20%E5%AF%8C%E5%A3%AB%E3%81%9D%E3%81%B0%20%E6%B8%8B%E8%B0%B7%E6%9D%B1%E5%8F%A3%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E6%B8%8B%E8%B0%B71-24" target="_blank" rel="noopener" title="구글 지도에서 열기">名代 富士そば 渋谷東口店</a></h4><span class="pill gray">470엔</span></div>
-      <p class="meta">아침 소바 · 5:00–10:00</p>
-    </div>
-    </div>
-  </div>
-
-  <div class="card fcard" data-f="cafe">
-    <h3 class="title">🥐 카페 · 베이커리</h3>
-    <p class="note" style="margin-top:2px">28곳. 커피 · 킷사텐 · 베이커리. 영업시간과 휴무는 방문 전에 확인하세요.</p>
-    <div style="margin-top:12px">
-    <div class="item" data-f="cafe">
+    <div class="fgroup" data-g="cafe">
+      <h4 class="fsub">☕ 카페 · 모닝<b>5</b></h4>
+    <div class="item" data-f="cafe" data-area="chain">
       <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Carry%20on%20Koffee%20%E6%9D%B1%E4%BA%AC" target="_blank" rel="noopener" title="구글 지도에서 열기">Carry on Koffee</a></h4><span class="pill gray">4.9</span></div>
       <p class="meta">카페테리아 · ¥1,000~2,000</p>
     </div>
-    <div class="item" data-f="cafe">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Cassette%20Tape%20Cafe%20CASSE%20%E6%B8%8B%E8%B0%B7%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA" target="_blank" rel="noopener" title="구글 지도에서 열기">Cassette Tape Cafe CASSE Shibuya</a></h4><span class="pill gray">4.7</span></div>
-      <p class="meta">시부야 · 카페 · ¥2,000~3,000</p>
-    </div>
-    <div class="item" data-f="cafe">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E3%83%96%E3%83%AB%E3%83%BC%E3%83%9C%E3%83%88%E3%83%AB%E3%82%B3%E3%83%BC%E3%83%92%E3%83%BC%20%E6%B8%8B%E8%B0%B7%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA" target="_blank" rel="noopener" title="구글 지도에서 열기">ブルーボトルコーヒー 渋谷</a></h4><span class="pill gray">4.6</span></div>
-      <p class="meta">시부야 · 카페</p>
-    </div>
-    <div class="item" data-f="cafe">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=neel%20%E7%A5%9E%E5%AE%AE%E5%89%8D%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E7%A5%9E%E5%AE%AE%E5%89%8D" target="_blank" rel="noopener" title="구글 지도에서 열기">neel 神宮前</a></h4><span class="pill gray">4.1</span></div>
-      <p class="meta">神宮前 · 카페</p>
-    </div>
-    <div class="item" data-f="cafe">
+    <div class="item" data-f="cafe" data-area="chain">
       <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=CAFE%20SECRET%20WINDOW%20%E6%9D%B1%E4%BA%AC" target="_blank" rel="noopener" title="구글 지도에서 열기">CAFE SECRET WINDOW</a></h4><span class="pill gray">4.7</span></div>
       <p class="meta">카페</p>
     </div>
-    <div class="item" data-f="cafe">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E3%83%86%E3%82%B3%E3%83%8A%E3%83%99%E3%83%BC%E3%82%B0%E3%83%AB%E3%83%AF%E3%83%BC%E3%82%AF%E3%82%B9%20%E4%BB%A3%E3%80%85%E6%9C%A8%E4%B8%8A%E5%8E%9F%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA" target="_blank" rel="noopener" title="구글 지도에서 열기">テコナベーグルワークス</a></h4><span class="pill gray">4.2</span></div>
-      <p class="meta">베이글 · 代々木上原</p>
-    </div>
-    <div class="item" data-f="cafe">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=THE%20ROASTERY%20BY%20NOZY%20COFFEE%20%E5%8E%9F%E5%AE%BF%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E7%A5%9E%E5%AE%AE%E5%89%8D" target="_blank" rel="noopener" title="구글 지도에서 열기">THE ROASTERY BY NOZY COFFEE</a></h4><span class="pill gray">4.3</span></div>
-      <p class="meta">로스터리 · 原宿</p>
-    </div>
-    <div class="item" data-f="cafe">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=CIBI%20corner%20store%20%E5%8C%97%E5%8F%82%E9%81%93%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA" target="_blank" rel="noopener" title="구글 지도에서 열기">CIBI corner store 北参道</a></h4><span class="pill gray">4.2</span></div>
-      <p class="meta">잡화+카페 · 北参道</p>
-    </div>
-    <div class="item" data-f="cafe">
+    <div class="item" data-f="cafe" data-area="chain">
       <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=nephew%20%E6%9D%B1%E4%BA%AC%20%E3%82%AB%E3%83%95%E3%82%A7" target="_blank" rel="noopener" title="구글 지도에서 열기">nephew</a></h4><span class="pill gray">3.9</span></div>
       <p class="meta">카페</p>
     </div>
-    <div class="item" data-f="cafe">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=Starbucks%20Reserve%20Roastery%20Tokyo" target="_blank" rel="noopener" title="구글 지도에서 열기">스타벅스 리저브 로스터리 도쿄</a></h4><span class="pill gray">나카메구로·메구로강변</span></div>
-      <p class="meta">카페</p>
-    </div>
-    <div class="item" data-f="cafe">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=5%20CROSSTIES%20COFFEE%20%E6%B8%8B%E8%B0%B7" target="_blank" rel="noopener" title="구글 지도에서 열기">5 CROSSTIES COFFEE</a></h4><span class="pill gray">시부야</span></div>
-      <p class="meta">카페 · 스크램블 뷰</p>
-    </div>
-    <div class="item" data-f="cafe">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=Morning%20Park%20Cafe%20%E6%96%B0%E5%A4%A7%E4%B9%85%E4%BF%9D" target="_blank" rel="noopener" title="구글 지도에서 열기">Morning Park Cafe</a></h4><span class="pill gray">신오쿠보</span></div>
-      <p class="meta">카페 · 2026-11-06 오픈, 아침 7시부터</p>
-    </div>
-    <div class="item" data-f="cafe">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%8C%BF%E7%94%B0%E5%BD%A6%E7%8F%88%E7%90%B2%20%E6%81%B5%E6%AF%94%E5%AF%BF%20%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener" title="구글 지도에서 열기">사루타히코 커피 에비스 본점</a></h4><span class="pill gray">에비스</span></div>
-      <p class="meta">카페 · 티라미수</p>
-    </div>
-    <div class="item" data-f="cafe">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%8F%88%E7%90%B2%E5%AE%B6%E6%97%8F%20%E6%81%B5%E6%AF%94%E5%AF%BF" target="_blank" rel="noopener" title="구글 지도에서 열기">커피가족(珈琲家族) 에비스</a></h4><span class="pill gray">에비스</span></div>
-      <p class="meta">킷사텐 · 아침 7시 오픈</p>
-    </div>
-    <div class="item" data-f="cafe">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=Aoyama%20Flower%20Market%20Green%20House%20%E8%A1%A8%E5%8F%82%E9%81%93" target="_blank" rel="noopener" title="구글 지도에서 열기">Aoyama Flower Market Green House</a></h4><span class="pill gray">오모테산도</span></div>
-      <p class="meta">카페 · 생일 플레이트</p>
-    </div>
-    <div class="item" data-f="cafe">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=Boulangerie%20Bistro%20EPEE%20%E5%90%89%E7%A5%A5%E5%AF%BA" target="_blank" rel="noopener" title="구글 지도에서 열기">Boulangerie Bistro EPEE</a></h4><span class="pill gray">기치조지</span></div>
-      <p class="meta">베이커리 비스트로 · 생일 플레이트 · 이번 동선 밖</p>
-    </div>
-    <div class="item" data-f="cafe">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=bills%20%E9%8A%80%E5%BA%A7" target="_blank" rel="noopener" title="구글 지도에서 열기">Bills 긴자</a></h4><span class="pill gray">긴자</span></div>
-      <p class="meta">브런치 카페 · 이번 동선 밖</p>
-    </div>
-    <div class="item" data-f="cafe">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%A1%E3%83%AB%E3%83%98%E3%83%B3%20%E9%8A%80%E5%BA%A7%E4%B8%89%E8%B6%8A" target="_blank" rel="noopener" title="구글 지도에서 열기">메르헨 긴자 미쓰코시</a></h4><span class="pill gray">긴자</span></div>
-      <p class="meta">샌드위치 · 이번 동선 밖</p>
-    </div>
-    <div class="item" data-f="cafe">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%8A%80%E5%BA%A7%E3%82%A6%E3%82%A8%E3%82%B9%E3%83%88%20%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener" title="구글 지도에서 열기">긴자 웨스트</a></h4><span class="pill gray">긴자(추정)</span></div>
-      <p class="meta">카페·케이크 · 이번 동선 밖</p>
-    </div>
-    <div class="item" data-f="cafe">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=LOOPS%20%E3%83%8B%E3%83%A5%E3%82%A6%E3%83%9E%E3%83%B3%E9%AB%98%E8%BC%AA%20LUFTBAUM" target="_blank" rel="noopener" title="구글 지도에서 열기">룹스(LOOPS)</a></h4><span class="pill gray">다카나와</span></div>
-      <p class="meta">레스토랑·카페 · 뉴먼 다카나와 28F · 이번 동선 밖</p>
-    </div>
-    <div class="item" data-f="cafe">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=safu%20%E6%99%BA%E7%BE%8E%E8%A1%93%E9%A4%A8%20%E8%99%8E%E3%83%8E%E9%96%80" target="_blank" rel="noopener" title="구글 지도에서 열기">사푸(safu)</a></h4><span class="pill gray">도라노몬</span></div>
-      <p class="meta">카페·다이닝 · 지미술관 1F · 이번 동선 밖</p>
-    </div>
-    <div class="item" data-f="cafe">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=Engawa%20Asakusa" target="_blank" rel="noopener" title="구글 지도에서 열기">Engawa Asakusa</a></h4><span class="pill gray">아사쿠사</span></div>
-      <p class="meta">카페·행사 공간 · 로컬 커피 로스터스 행사 · 이번 동선 밖</p>
-    </div>
-    <div class="item" data-f="cafe">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=Comme%27N%20TOKYO%20%E9%BA%BB%E5%B8%83%E5%8F%B0%E3%83%92%E3%83%AB%E3%82%BA" target="_blank" rel="noopener" title="구글 지도에서 열기">Comme&#x27;N TOKYO 아자부다이힐즈점</a></h4><span class="pill gray">아자부다이</span></div>
-      <p class="meta">베이커리 · 생햄 까망베르 샌드위치 · 이번 동선 밖</p>
-    </div>
-    <div class="item" data-f="cafe">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8F%A4%E6%B0%91%E5%AE%B6%E3%82%AB%E3%83%95%E3%82%A7%20%E8%93%AE%E6%9C%88%20%E8%B0%B7%E4%B8%AD%20%E3%81%AF%E3%81%A1%E3%81%95%E3%82%93%E3%82%8D%E3%81%8F" target="_blank" rel="noopener" title="구글 지도에서 열기">고민가카페 하치산로쿠</a></h4><span class="pill gray">야나카</span></div>
-      <p class="meta">카페·당고 · 이번 동선 밖</p>
-    </div>
-    <div class="item" data-f="cafe">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%90%E3%83%83%E3%82%AF%E3%82%B9%20%E8%B0%B7%E4%B8%AD%E5%BE%A1%E6%AE%BF%E5%9D%82%E5%BA%97" target="_blank" rel="noopener" title="구글 지도에서 열기">스타벅스 아트갤러리 야나카 고텐자카점</a></h4><span class="pill gray">야나카</span></div>
-      <p class="meta">카페 · 이번 동선 밖</p>
-    </div>
-    <div class="item" data-f="cafe">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%AB%E3%83%8C%E3%83%AC%E3%83%BB%E3%83%89%E3%83%BB%E3%83%91%E3%83%91%E3%83%B3%20%E8%B0%B7%E4%B8%AD" target="_blank" rel="noopener" title="구글 지도에서 열기">cannele de papin</a></h4><span class="pill gray">야나카긴자</span></div>
-      <p class="meta">까눌레 전문점 · 이번 동선 밖</p>
-    </div>
-    <div class="item" data-f="cafe">
+    <div class="item" data-f="cafe" data-area="chain">
       <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B7%E3%83%8E%E3%83%8E%E3%83%A1%E8%A3%BD%E3%83%91%E3%83%B3%E6%89%80" target="_blank" rel="noopener" title="구글 지도에서 열기">시노노메 제빵소</a></h4><span class="pill gray">지점 미확인</span></div>
       <p class="meta">베이커리 · 에그타르트</p>
     </div>
-    <div class="item" data-f="cafe">
+    <div class="item" data-f="cafe" data-area="chain">
       <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A1%A9%E3%83%91%E3%83%B3%E5%B1%8B%20%E3%83%91%E3%83%B3%E3%83%BB%E3%83%A1%E3%82%BE%E3%83%B3%20%E6%9D%B1%E4%BA%AC" target="_blank" rel="noopener" title="구글 지도에서 열기">팡메종</a></h4><span class="pill gray">지점 미확인</span></div>
       <p class="meta">소금빵 베이커리</p>
     </div>
     </div>
-  </div>
-
-  <div class="card fcard" data-f="cafe">
-    <h3 class="title">🥤 랄프스 커피 — 세이부 이케부쿠로 6F</h3>
-    <p class="note" style="margin-top:2px">2026년 1월에 문을 연 지점이라 오모테산도점보다 웨이팅이 짧습니다. 12/25 오전 이케부쿠로 카페·가벼운 브런치 옵션.</p>
-    <div style="margin-top:12px">
-    <div class="item" data-f="cafe">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Ralph%27s%20Coffee%20%E8%A5%BF%E6%AD%A6%E6%B1%A0%E8%A2%8B%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener" title="구글 지도에서 열기">ラルフズ コーヒー 西武池袋本店</a></h4><span class="pill gray">10:00–20:00</span></div>
-      <p class="meta">南池袋1-28-1 세이부 이케부쿠로 본점 6F · 영업은 백화점 시간 기준 · 키쉬 플레이트 ¥1,540~ · 브라우니 · 이케부쿠로 한정 캬라멜 피칸 라떼 ¥880 · <b>메모: 10:00 첫 타임이 한산 · 세이부 쇼핑과 같은 건물</b></p>
-    </div>
-    </div>
-  </div>
-
-  <div class="card fcard" data-f="sweet">
-    <h3 class="title">🍰 디저트 · 케이크</h3>
-    <p class="note" style="margin-top:2px">케이크 · 크레페 · 초콜릿 · 다이후쿠. 케이크는 전화·매장 예약만 받는 곳이 있으니 방문 전에 확인하세요.</p>
-    <div style="margin-top:12px">
-    <div class="item" data-f="sweet">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E3%82%A2%E3%83%B3%E3%83%AA%E3%83%BB%E3%82%B7%E3%83%A3%E3%83%AB%E3%83%91%E3%83%B3%E3%83%86%E3%82%A3%E3%82%A8%20%E6%B8%8B%E8%B0%B7%E3%83%92%E3%82%AB%E3%83%AA%E3%82%A8%20ShinQs%20B2F%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E6%B8%8B%E8%B0%B72-21-1" target="_blank" rel="noopener" title="구글 지도에서 열기">アンリ・シャルパンティエ 渋谷ヒカリエ ShinQs B2F</a></h4><span class="pill gray">¥4,536</span></div>
-      <p class="meta">자 쇼콜라 케이크 15cm ¥3,888 · 히카리에 도보 10분</p>
-    </div>
-    <div class="item" data-f="sweet">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E3%83%B4%E3%82%A3%E3%82%BF%E3%83%A1%E3%83%BC%E3%83%AB%20%E6%B8%8B%E8%B0%B7%E3%83%9E%E3%83%BC%E3%82%AF%E3%82%B7%E3%83%86%E3%82%A3%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E9%81%93%E7%8E%84%E5%9D%821-12-1" target="_blank" rel="noopener" title="구글 지도에서 열기">ヴィタメール 渋谷マークシティ 1F</a></h4><span class="pill gray">¥3,456</span></div>
-      <p class="meta">쇼콜라 삼바 10.5cm · 2인에 맞는 크기 · 10:00–21:00 · 전화·매장만(03-3477-4804)</p>
-    </div>
-    <div class="item" data-f="sweet">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E3%82%B5%E3%83%80%E3%83%8F%E3%83%AB%E3%82%A2%E3%82%AA%E3%82%AD%20%E3%83%91%E3%83%AA%20%E6%B8%8B%E8%B0%B7%E3%83%92%E3%82%AB%E3%83%AA%E3%82%A8%20ShinQs%20B2F%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E6%B8%8B%E8%B0%B72-21-1" target="_blank" rel="noopener" title="구글 지도에서 열기">サダハルアオキ パリ 渋谷ヒカリエ ShinQs B2F</a></h4><span class="pill gray">약 ¥2,600–3,200</span></div>
-      <p class="meta">쇼콜라 플랄랑 2P · 가장 진한 축 · 알코올 사용 · 전화 예약만(03-6434-1809)</p>
-    </div>
-    <div class="item" data-f="sweet">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F%E3%83%99%E3%83%BC%E3%82%AB%E3%83%AA%E3%83%BC%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E7%A5%9E%E5%AE%AE%E5%89%8D4-30-3%20%E6%9D%B1%E6%80%A5%E3%83%97%E3%83%A9%E3%82%B6%E8%A1%A8%E5%8F%82%E9%81%93%20%E3%82%AA%E3%83%A2%E3%82%AB%E3%83%89%203F" target="_blank" rel="noopener" title="구글 지도에서 열기">ちいかわベーカリー</a></h4><span class="pill gray">4.7</span></div>
-      <p class="meta">하라주쿠 오모카도 3F · 11:00–20:00(막입장 19:30) · 15:00 이후 자유입장</p>
-    </div>
-    <div class="item" data-f="sweet">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E3%83%9E%E3%83%AA%E3%82%AA%E3%83%B3%E3%82%AF%E3%83%AC%E3%83%BC%E3%83%97%20%E5%8E%9F%E5%AE%BF%E7%AB%B9%E4%B8%8B%E9%80%9A%E3%82%8A%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E7%A5%9E%E5%AE%AE%E5%89%8D1-6" target="_blank" rel="noopener" title="구글 지도에서 열기">マリオンクレープ 原宿竹下通り店</a></h4><span class="pill gray">4.0</span></div>
-      <p class="meta">하라주쿠 · 크레페</p>
-    </div>
-    <div class="item" data-f="sweet">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BC%81%E6%89%8D%E5%A4%A9%20%E6%B8%8B%E8%B0%B7%E3%83%9E%E3%83%BC%E3%82%AF%E3%82%B7%E3%83%86%E3%82%A3" target="_blank" rel="noopener" title="구글 지도에서 열기">벤자이텐 시부야 도큐 푸드쇼점</a></h4><span class="pill gray">시부야</span></div>
-      <p class="meta">과일 다이후쿠</p>
-    </div>
-    <div class="item" data-f="sweet">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%A1%E3%82%BE%E3%83%B3%E3%82%AF%E3%83%AC%E3%83%BC%E3%83%97%20%E6%B8%8B%E8%B0%B7%20%E5%AE%87%E7%94%B0%E5%B7%9D%E7%94%BA" target="_blank" rel="noopener" title="구글 지도에서 열기">메종 크레페</a></h4><span class="pill gray">시부야 우다가와초</span></div>
-      <p class="meta">크레페</p>
-    </div>
-    <div class="item" data-f="sweet">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%8A%80%E5%BA%A7%E4%B8%89%E8%B6%8A%20%E3%83%8E%E3%83%AF%E3%83%BB%E3%83%89%E3%82%A5%E3%83%BB%E3%83%96%E3%83%BC%E3%83%AB" target="_blank" rel="noopener" title="구글 지도에서 열기">긴자 미쓰코시 지하 식품관 누아 드 뵈르</a></h4><span class="pill gray">긴자</span></div>
-      <p class="meta">휘낭시에 · 이번 동선 밖</p>
-    </div>
-    <div class="item" data-f="sweet">
-      <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B7%E3%83%A7%E3%82%B3%E3%83%A9%E3%83%86%E3%82%A3%E3%82%A8%E3%83%BB%E3%82%A8%E3%83%AA%E3%82%AB%20%E7%99%BD%E9%87%91%E5%8F%B0" target="_blank" rel="noopener" title="구글 지도에서 열기">쇼콜라티에 에리카</a></h4><span class="pill gray">시로카네다이</span></div>
-      <p class="meta">초콜릿 전문점 · 이번 동선 밖</p>
-    </div>
-    <div class="item" data-f="sweet">
+    <div class="fgroup" data-g="sweet">
+      <h4 class="fsub">🍰 디저트<b>1</b></h4>
+    <div class="item" data-f="sweet" data-area="chain">
       <div class="top"><h4><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=HARBS%20%E6%9D%B1%E4%BA%AC" target="_blank" rel="noopener" title="구글 지도에서 열기">HARBS</a></h4><span class="pill gray">지점 미확인</span></div>
       <p class="meta">케이크 카페 · 밀크레이프</p>
     </div>
@@ -2399,6 +2535,25 @@ body.lock{overflow:hidden}
     });
   });
 
+  /* ---------- 카페·식당: 필터 뒤 빈 지역 카드 숨김 ---------- */
+  function foodFilterSync(){
+    var list = document.getElementById('foodList');
+    if(!list) return;
+    Array.prototype.forEach.call(list.querySelectorAll('.fcard'), function(card){
+      var shown = 0;
+      Array.prototype.forEach.call(card.querySelectorAll('.fgroup'), function(g){
+        var vis = Array.prototype.filter.call(g.querySelectorAll('.item'), function(it){
+          return it.style.display !== 'none';
+        }).length;
+        g.style.display = vis ? '' : 'none';
+        shown += vis;
+      });
+      card.style.display = shown ? '' : 'none';
+      var pill = card.querySelector('.fcount');
+      if(pill) pill.textContent = shown + '곳';
+    });
+  }
+
   /* ---------- chip filters ---------- */
   document.querySelectorAll('[data-chips]').forEach(function(box){
     var sel = box.getAttribute('data-for');
@@ -2412,6 +2567,7 @@ body.lock{overflow:hidden}
         var ok = (f === 'all' || t.dataset.f === f);
         t.style.display = ok ? '' : 'none';
       });
+      if(box.id === 'foodChips') foodFilterSync();
     });
   });
 
@@ -2710,7 +2866,7 @@ body.lock{overflow:hidden}
     north:{kicker:'12월 25일', title:'이케부쿠로 · 신주쿠', big:nNorth, unit:'곳 지도 링크',
       rows:[['오전','세이부 · 애니메이트 · 가샤폰'],['점심','신주쿠 유동 후보'],['14:00','시부야 복귀'],['15:40','시부야 스카이']], tab:'itinerary', go:'일정 열기'},
     food:{kicker:'먹거리', title:'카페 · 식당', big:nFood, unit:'곳 후보',
-      rows:[['식사','57곳'],['카페·모닝','40곳'],['디저트·케이크','10곳']], tab:'food', go:'카페·식당 열기'},
+      rows:[['식사','57곳'],['카페·모닝','40곳'],['디저트','7곳']], tab:'food', go:'카페·식당 열기'},
     check:{kicker:'출발 전', title:'체크리스트', big:'0%', unit:'0 / 0 완료',
       rows:[['시부야 스카이','12/25 15:40 확정'],['선물 홀드','12/20 재확인'],['여권·처방전','출발 전']], tab:'checklist', go:'체크리스트 열기'},
     course:{kicker:'내 일정', title:'코스 진행', big:'0 / 0', unit:'일정 완료',
@@ -2773,9 +2929,9 @@ body.lock{overflow:hidden}
       document.getElementById('dnProgWrap').hidden = true;
       var fq = function(selQ){ return document.querySelectorAll(selQ).length; };
       p = Object.assign({}, p, {
-        rows:[['식사', fq('#foodList .fcard[data-f="meal"] .item') + '곳'],
-              ['카페·모닝', fq('#foodList .fcard[data-f="cafe"] .item') + '곳'],
-              ['디저트·케이크', fq('#foodList .fcard[data-f="sweet"] .item') + '곳']]
+        rows:[['식사', fq('#foodList .item[data-f="meal"]') + '곳'],
+              ['카페·모닝', fq('#foodList .item[data-f="cafe"]') + '곳'],
+              ['디저트', fq('#foodList .item[data-f="sweet"]') + '곳']]
       });
     } else if(v === 'course' && ST){
       var pctC = ST.total ? Math.round(ST.done / ST.total * 100) : 0;
@@ -3083,8 +3239,6 @@ var Kit = (function(){
     {n:'THE ROASTERY BY NOZY COFFEE', e:'☕', c:'food', m:'로스터리 · 하라주쿠', q:'THE ROASTERY BY NOZY COFFEE 原宿'},
     {n:'コメダ珈琲店 渋谷宮益坂上', e:'🥐', c:'food', m:'음료 주문 시 모닝 세트 ~11:00', q:'コメダ珈琲店 渋谷宮益坂上店'},
     {n:'ちいかわベーカリー', e:'🥐', c:'food', m:'오모카도 3F · 15:00 이후 자유입장', q:'ちいかわベーカリー'},
-    {n:'アンリ・シャルパンティエ 渋谷ヒカリエ', e:'🎂', c:'food', m:'히카리에 ShinQs B2F · 도보 10분', q:'アンリ・シャルパンティエ 渋谷ヒカリエ'},
-    {n:'ヴィタメール 渋谷マークシティ', e:'🍫', c:'food', m:'쇼콜라 삼바 10.5cm · 2인용', q:'ヴィタメール 渋谷マークシティ'},
     {n:'渋谷PARCO 6F', e:'🛍️', c:'shop', m:'점프숍·포켓몬·닌텐도 · 10:00 오픈', q:'渋谷PARCO'},
     {n:'PORTER EXCHANGE 渋谷', e:'👜', c:'shop', m:'탱커 3WAY 백 · 재고·홀드 확인', q:'PORTER EXCHANGE 渋谷PARCO'},
     {n:'BEAMS PLUS 原宿', e:'🧶', c:'shop', m:'캐시미어 니트 블랙 M · 홀드 7일', q:'BEAMS PLUS 原宿'},
@@ -3454,6 +3608,114 @@ window.__kitReveal = function(){
   Kit.refresh();
 };
 
+})();
+</script>
+<div class="opt-modal" id="optModal" hidden>
+  <div class="opt-backdrop" data-opt-close></div>
+  <div class="opt-panel" role="dialog" aria-modal="true" aria-labelledby="optTitle">
+    <div class="opt-head">
+      <div><span class="opt-kicker" id="optKicker">DAY 1 · 12/24</span><h3 id="optTitle">지역 옵션</h3></div>
+      <button type="button" class="opt-x" data-opt-close aria-label="닫기">✕</button>
+    </div>
+    <div class="opt-tabs" role="tablist">
+      <button type="button" class="opt-tab on" role="tab" aria-selected="true" data-g="meal" data-base="🍽️ 식당">🍽️ 식당</button>
+      <button type="button" class="opt-tab" role="tab" aria-selected="false" data-g="cafe" data-base="☕ 카페 · 디저트">☕ 카페 · 디저트</button>
+    </div>
+    <div class="opt-body" id="optBody"></div>
+  </div>
+</div>
+<script>
+(function(){
+  var DAY = {
+    1:{k:'DAY 1 · 12/24', t:'시부야 식당 · 카페 옵션', areas:['shibuya'], g:'meal'},
+    2:{k:'DAY 2 · 12/25', t:'이케부쿠로 · 신주쿠 · 시부야 옵션', areas:['shibuya','ikebukuro','shinjuku'], g:'meal'},
+    3:{k:'DAY 3 · 12/26', t:'시부야 · 하라주쿠 · 오모테산도 옵션', areas:['shibuya','harajuku'], g:'meal'},
+    4:{k:'DAY 4 · 12/27', t:'시부야 아침 · 점심 옵션', areas:['shibuya'], g:'cafe'}
+  };
+  var modal = document.getElementById('optModal');
+  var body = document.getElementById('optBody');
+  var list = document.getElementById('foodList');
+  if(!modal || !body || !list) return;
+  var curDay = 1, curG = 'meal';
+
+  function itemsOf(area, g){
+    var card = list.querySelector('.fcard[data-area="' + area + '"]');
+    if(!card) return {title:'', items:[]};
+    var want = g === 'meal' ? ['meal'] : ['cafe','sweet'];
+    var all = Array.prototype.slice.call(card.querySelectorAll('.item'));
+    var hit = all.filter(function(it){ return want.indexOf(it.getAttribute('data-f')) >= 0; });
+    var t = card.querySelector('.title');
+    return {title: t ? t.textContent : area, items: hit};
+  }
+
+  function countFor(g){
+    var n = 0;
+    (DAY[curDay] ? DAY[curDay].areas : []).forEach(function(a){ n += itemsOf(a, g).items.length; });
+    return n;
+  }
+
+  function render(){
+    var cfg = DAY[curDay];
+    if(!cfg) return;
+    body.innerHTML = '';
+    var n = 0;
+    cfg.areas.forEach(function(a){
+      var got = itemsOf(a, curG);
+      if(!got.items.length) return;
+      var head = document.createElement('div');
+      head.className = 'opt-area';
+      head.innerHTML = '<h4>' + got.title + '</h4><span>' + got.items.length + '곳</span>';
+      body.appendChild(head);
+      got.items.forEach(function(it){
+        var c = it.cloneNode(true);
+        c.style.display = '';
+        body.appendChild(c);
+        n++;
+      });
+    });
+    if(!n){
+      body.innerHTML = '<p class="note" style="margin:14px 4px">이 지역에는 해당 후보가 없습니다.</p>';
+    }
+    Array.prototype.forEach.call(modal.querySelectorAll('.opt-tab'), function(t){
+      var on = t.getAttribute('data-g') === curG;
+      t.classList.toggle('on', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.textContent = t.getAttribute('data-base') + ' ' + countFor(t.getAttribute('data-g'));
+    });
+    body.scrollTop = 0;
+  }
+
+  function open(d){
+    var cfg = DAY[d];
+    if(!cfg) return;
+    curDay = d;
+    curG = cfg.g || 'meal';
+    document.getElementById('optKicker').textContent = cfg.k;
+    document.getElementById('optTitle').textContent = cfg.t;
+    render();
+    modal.hidden = false;
+    document.body.classList.add('opt-open');
+    var x = modal.querySelector('.opt-x');
+    if(x) x.focus({preventScroll:true});
+  }
+
+  function close(){
+    modal.hidden = true;
+    document.body.classList.remove('opt-open');
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.day-opt'), function(b){
+    b.addEventListener('click', function(){ open(Number(b.getAttribute('data-day'))); });
+  });
+  modal.addEventListener('click', function(e){
+    if(e.target.closest('[data-opt-close]')) close();
+  });
+  Array.prototype.forEach.call(modal.querySelectorAll('.opt-tab'), function(t){
+    t.addEventListener('click', function(){ curG = t.getAttribute('data-g'); render(); });
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && !modal.hidden) close();
+  });
 })();
 </script>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
