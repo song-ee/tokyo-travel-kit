@@ -2342,6 +2342,9 @@ body.lock{overflow:hidden}
     panels.forEach(function(p){ p.classList.toggle('on', p.id === id); });
     sideLinks.forEach(function(a){ a.classList.toggle('on', a.dataset.t === id); });
     if(id === 'itinerary' && window.__kitReveal) window.__kitReveal();
+    if(window.requestAnimationFrame){
+      window.requestAnimationFrame(function(){ window.dispatchEvent(new Event('resize')); });
+    }
     if(push && history.replaceState){ try { history.replaceState(null, '', '#' + id); } catch(e){} }
     window.scrollTo(0, 0);
   }
