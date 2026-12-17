@@ -587,6 +587,8 @@ body.opt-open{overflow:hidden}
 .bsum .lab{width:100%;font-size:10.5px;font-weight:700;letter-spacing:.22em;color:var(--blue);text-transform:uppercase}
 .bsum .big{font-size:28px;font-weight:700;letter-spacing:-.025em;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.1}
 .bsum .sub{font-size:12.5px;font-weight:600;color:var(--blue)}
+.budget-cta{display:inline-flex;align-items:center;gap:6px;margin-top:14px;border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:700;letter-spacing:-.01em;padding:11px 16px;border-radius:999px;background:var(--ink);color:#fff;transition:transform .16s ease}
+.budget-cta:active{transform:scale(.97)}
 </style>
 </head>
 <body>
@@ -611,6 +613,7 @@ body.opt-open{overflow:hidden}
     <a href="#select" data-t="select"><span>06</span>소품 · 편집샵</a>
     <a href="#shopping" data-t="shopping"><span>07</span>쇼핑 · 면세</a>
     <a href="#spots" data-t="spots"><span>08</span>러닝 · 스팟</a>
+    <a href="#budget" data-t="budget"><span>09</span>경비 · 예산</a>
   </nav>
   <div class="side-foot">화면 갱신 2026-12-17<br>여행 기록에서 확인된 내용만 담았습니다.</div>
 </aside>
@@ -649,6 +652,7 @@ body.opt-open{overflow:hidden}
     <button class="tab" role="tab" aria-selected="false" data-t="select">소품·편집샵</button>
     <button class="tab" role="tab" aria-selected="false" data-t="shopping">쇼핑·면세</button>
     <button class="tab" role="tab" aria-selected="false" data-t="spots">러닝·스팟</button>
+    <button class="tab" role="tab" aria-selected="false" data-t="budget">경비</button>
   </div>
 </nav>
 
@@ -656,7 +660,7 @@ body.opt-open{overflow:hidden}
 
 <!-- ================= 1. 한눈에 ================= -->
 <section class="panel on" id="overview" role="tabpanel">
-  <div class="sec-head"><h2>한눈에 보기</h2><span>01 / 08</span></div>
+  <div class="sec-head"><h2>한눈에 보기</h2><span>01 / 09</span></div>
 
   <section class="data-net" aria-label="지금 여행 데이터">
     <div class="data-net-head">
@@ -779,44 +783,16 @@ body.opt-open{overflow:hidden}
     </div>
   </div>
 
-  <div class="card" id="budget">
-    <div class="top"><h3 class="title">💰 총예산 계산</h3><span class="pill">100엔 = 831원</span></div>
-    <p class="note" style="margin-top:2px">항목을 체크하고 금액을 넣으면 아래 총예산이 바로 바뀝니다. 체크 상태와 입력한 금액은 이 브라우저에 저장됩니다. 환율은 2026-12-17 기준 100엔 = 831원입니다.</p>
-    <div class="bgroup">
-      <h4 class="bhead">항공<span class="bnote">이미 결제한 원화 — 직접 입력</span><b class="bsub-total" data-s="pre">0원</b></h4>
-      <div class="brow"><label class="bw"><input type="checkbox" data-b="air" data-g="pre" data-krw="1" checked><span class="bbox" aria-hidden="true"></span><span class="bt">항공권 2인 (12/24–27 나리타)</span></label><span class="krwin"><input type="number" data-w="air" min="0" step="1000" inputmode="numeric" placeholder="0" value="1244000" aria-label="항공권 2인 (12/24–27 나리타) 원화 금액"><i>원</i></span></div>
-    </div>
-    <div class="bgroup">
-      <h4 class="bhead">고정비<span class="bnote">예약·진료처럼 이미 정해진 돈</span><b class="bsub-total" data-s="fix">¥0</b></h4>
-      <label class="brow"><input type="checkbox" data-b="lodge" data-g="fix" data-p="129177" checked><span class="bbox" aria-hidden="true"></span><span class="bt">숙소 3박 · JR East Hotel Mets Shibuya (12/21 자동결제)</span><span class="amt">¥129,177</span></label>
-      <label class="brow"><input type="checkbox" data-b="sky" data-g="fix" data-p="6800" checked><span class="bbox" aria-hidden="true"></span><span class="bt">시부야 스카이 2인 (12/25 15:40)</span><span class="amt">¥6,800</span></label>
-      <label class="brow"><input type="checkbox" data-b="dinner" data-g="fix" data-p="22000" checked><span class="bbox" aria-hidden="true"></span><span class="bt">OKANOUE 생일 디너 2인 (12/26 19:30)</span><span class="amt">¥22,000</span></label>
-      <label class="brow"><input type="checkbox" data-b="clinic" data-g="fix" data-p="64900" checked><span class="bbox" aria-hidden="true"></span><span class="bt">PIQUÉ CLINIC 진료·처방·증명서 예상</span><span class="amt">¥64,900</span></label>
-      <label class="brow"><input type="checkbox" data-b="transit" data-g="fix" data-p="14000" checked><span class="bbox" aria-hidden="true"></span><span class="bt">N'EX 왕복권 2인 + 시내 교통</span><span class="amt">¥14,000</span></label>
-    </div>
-    <div class="bgroup">
-      <h4 class="bhead">예상 식비<span class="bnote">하루 세 끼와 간식</span><b class="bsub-total" data-s="food">¥0</b></h4>
-      <label class="brow"><input type="checkbox" data-b="katsu" data-g="food" data-p="5500" checked><span class="bbox" aria-hidden="true"></span><span class="bt">12/24 돈카츠 아키라 2인</span><span class="amt">¥5,500</span></label>
-      <label class="brow"><input type="checkbox" data-b="meals" data-g="food" data-p="22000" checked><span class="bbox" aria-hidden="true"></span><span class="bt">12/25~27 모닝·일반식 2인</span><span class="amt">¥22,000</span></label>
-      <label class="brow"><input type="checkbox" data-b="cafe" data-g="food" data-p="8000" checked><span class="bbox" aria-hidden="true"></span><span class="bt">카페·디저트·간식·편의점</span><span class="amt">¥8,000</span></label>
-      <label class="brow"><input type="checkbox" data-b="sushi" data-g="food" data-p="22000"><span class="bbox" aria-hidden="true"></span><span class="bt">12/25 카키다 스시 오마카세 차액 (옵션)</span><span class="amt">¥22,000</span></label>
-    </div>
-    <div class="bgroup">
-      <h4 class="bhead">쇼핑 옵션<span class="bnote">선물·면세 쇼핑</span><b class="bsub-total" data-s="shop">¥0</b></h4>
-      <label class="brow"><input type="checkbox" data-b="porter" data-g="shop" data-p="101200" checked><span class="bbox" aria-hidden="true"></span><span class="bt">PORTER 탱커 3WAY 백</span><span class="amt">¥101,200</span></label>
-      <label class="brow"><input type="checkbox" data-b="beams" data-g="shop" data-p="44000"><span class="bbox" aria-hidden="true"></span><span class="bt">BEAMS PLUS 캐시미어 니트</span><span class="amt">¥44,000</span></label>
-      <label class="brow"><input type="checkbox" data-b="glasses" data-g="shop" data-p="50000"><span class="bbox" aria-hidden="true"></span><span class="bt">안경 프레임 (카네코·EYEVAN 예상)</span><span class="amt">¥50,000</span></label>
-      <label class="brow"><input type="checkbox" data-b="goods" data-g="shop" data-p="20000" checked><span class="bbox" aria-hidden="true"></span><span class="bt">유니클로·몽벨·무지·굿즈 소품</span><span class="amt">¥20,000</span></label>
-      <label class="brow"><input type="checkbox" data-b="clothes" data-g="shop" data-p="30000"><span class="bbox" aria-hidden="true"></span><span class="bt">의류·아우터 추가 쇼핑</span><span class="amt">¥30,000</span></label>
-    </div>
-    <div class="bsum">
+  <div class="card" id="budget-summary">
+    <div class="top"><h3 class="title">💰 총예산</h3><span class="pill">100엔 = 831원</span></div>
+    <p class="note" style="margin-top:2px">항공·숙소와 현지 비용을 체크한 항목 기준으로 집계한 금액입니다. 옵션은 경비 탭에서 바꿉니다.</p>
+    <div class="bsum" style="margin-top:14px">
       <span class="lab">총예산</span>
-      <span class="big" id="bTotalKrw">약 0원</span>
-      <span class="sub" id="bBreak">현지 ¥0 · 항공·숙소 0원</span>
+      <span class="big" id="bTotalKrwMini">약 0원</span>
+      <span class="sub" id="bBreakMini">현지 엔화 ¥0 + 항공 0원</span>
     </div>
-    <p class="note" id="bHint">체크한 항목만 더한 예상치입니다. 실제 결제 금액과 다를 수 있습니다.</p>
+    <button type="button" class="budget-cta" data-goto-tab="budget">경비 탭에서 옵션 조정 ↗</button>
   </div>
-
   <div class="card">
     <div class="acc" style="margin-top:0;background:transparent">
       <button class="acc-btn" aria-expanded="false" style="padding:0;font-size:15.5px;font-weight:700;letter-spacing:-.012em">☎️ 여행 중 연락처 <i></i></button>
@@ -866,7 +842,7 @@ body.opt-open{overflow:hidden}
 
 <!-- ================= 2. 일정 ================= -->
 <section class="panel" id="itinerary" role="tabpanel">
-  <div class="sec-head"><h2>3박 4일 동선</h2><span>02 / 08</span></div>
+  <div class="sec-head"><h2>3박 4일 동선</h2><span>02 / 09</span></div>
   <div class="chips" data-chips data-for="#dayList .day">
     <button class="chipbtn on" data-f="all">전체</button>
     <button class="chipbtn" data-f="1">DAY 1 · 12/24</button>
@@ -1073,7 +1049,7 @@ body.opt-open{overflow:hidden}
 
 <!-- ================= 3. 숙소·교통 ================= -->
 <section class="panel" id="stay" role="tabpanel">
-  <div class="sec-head"><h2>숙소 · 교통</h2><span>03 / 08</span></div>
+  <div class="sec-head"><h2>숙소 · 교통</h2><span>03 / 09</span></div>
 
   <div class="card" id="hotel">
     <div class="top"><h3 class="title"><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=JR%E6%9D%B1%E6%97%A5%E6%9C%AC%E3%83%9B%E3%83%86%E3%83%AB%E3%83%A1%E3%83%83%E3%83%84%E6%B8%8B%E8%B0%B7%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E6%B8%8B%E8%B0%B73-29-17" target="_blank" rel="noopener" title="구글 지도에서 열기">JR East Hotel Mets Shibuya</a></h3><span class="pill green">3박 확정</span></div>
@@ -1130,7 +1106,7 @@ body.opt-open{overflow:hidden}
 
 <!-- ================= 4. 생일 ================= -->
 <section class="panel" id="birthday" role="tabpanel">
-  <div class="sec-head"><h2>생일 · 식당 · 선물</h2><span>04 / 08</span></div>
+  <div class="sec-head"><h2>생일 · 식당 · 선물</h2><span>04 / 09</span></div>
 
   <div class="card">
     <div class="top"><h3 class="title">🍽 <a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%E6%B8%8B%E8%B0%B7%E9%89%84%E6%9D%BF%E7%84%BC%E3%81%8D%20OKANOUE%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E9%81%93%E7%8E%84%E5%9D%821-17-7%20%E3%81%84%E3%81%A1%E3%81%AE%E3%83%93%E3%83%AB4F" target="_blank" rel="noopener" title="구글 지도에서 열기">渋谷鉄板焼き OKANOUE</a></h3><span class="pill green">예약 확정</span></div>
@@ -1183,7 +1159,7 @@ body.opt-open{overflow:hidden}
 
 <!-- ================= 5. 카페 · 식당 ================= -->
 <section class="panel" id="food" role="tabpanel">
-  <div class="sec-head"><h2>카페 · 식당</h2><span>05 / 08</span></div>
+  <div class="sec-head"><h2>카페 · 식당</h2><span>05 / 09</span></div>
   <div class="chips" id="foodChips" data-chips data-for="#foodList .item">
     <button class="chipbtn on" data-f="all">전체</button>
     <button class="chipbtn" data-f="meal">식사</button>
@@ -1717,7 +1693,7 @@ body.opt-open{overflow:hidden}
 
 <!-- ================= 6. 소품 · 편집샵 ================= -->
 <section class="panel" id="select" role="tabpanel">
-  <div class="sec-head"><h2>소품 · 편집샵</h2><span>06 / 08</span></div>
+  <div class="sec-head"><h2>소품 · 편집샵</h2><span>06 / 09</span></div>
   <div class="chips" data-chips data-for="#selectList .fcard">
     <button class="chipbtn on" data-f="all">전체</button>
     <button class="chipbtn" data-f="fashion">패션·편집</button>
@@ -1973,7 +1949,7 @@ body.opt-open{overflow:hidden}
 
 <!-- ================= 7. 쇼핑·면세 ================= -->
 <section class="panel" id="shopping" role="tabpanel">
-  <div class="sec-head"><h2>쇼핑 · 면세</h2><span>07 / 08</span></div>
+  <div class="sec-head"><h2>쇼핑 · 면세</h2><span>07 / 09</span></div>
 
   <div class="card">
     <h3 class="title">BEAMS — 남편 선물 1순위</h3>
@@ -2165,7 +2141,7 @@ body.opt-open{overflow:hidden}
 
 <!-- ================= 8. 러닝·스팟 ================= -->
 <section class="panel" id="spots" role="tabpanel">
-  <div class="sec-head"><h2>러닝 · 스팟</h2><span>08 / 08</span></div>
+  <div class="sec-head"><h2>러닝 · 스팟</h2><span>08 / 09</span></div>
 
   <div class="card">
     <h3 class="title">🏃 러닝 코스 3개</h3>
@@ -2484,12 +2460,55 @@ body.opt-open{overflow:hidden}
 
 </section>
 
+<section class="panel" id="budget" role="tabpanel">
+  <div class="sec-head"><h2>경비</h2><span>09 / 09</span></div>
+
+  <div class="card" id="budget-card">
+    <div class="top"><h3 class="title">💰 총예산 계산</h3><span class="pill">100엔 = 831원</span></div>
+    <p class="note" style="margin-top:2px">항목을 체크하고 금액을 넣으면 아래 총예산이 바로 바뀝니다. 체크 상태와 입력한 금액은 이 브라우저에 저장됩니다. 환율은 2026-12-17 기준 100엔 = 831원입니다.</p>
+    <div class="bgroup">
+      <h4 class="bhead">항공<span class="bnote">이미 결제한 원화 — 직접 입력</span><b class="bsub-total" data-s="pre">0원</b></h4>
+      <div class="brow"><label class="bw"><input type="checkbox" data-b="air" data-g="pre" data-krw="1" checked><span class="bbox" aria-hidden="true"></span><span class="bt">항공권 2인 (12/24–27 나리타)</span></label><span class="krwin"><input type="number" data-w="air" min="0" step="1000" inputmode="numeric" placeholder="0" value="1244000" aria-label="항공권 2인 (12/24–27 나리타) 원화 금액"><i>원</i></span></div>
+    </div>
+    <div class="bgroup">
+      <h4 class="bhead">고정비<span class="bnote">예약·진료처럼 이미 정해진 돈</span><b class="bsub-total" data-s="fix">¥0</b></h4>
+      <label class="brow"><input type="checkbox" data-b="lodge" data-g="fix" data-p="129177" checked><span class="bbox" aria-hidden="true"></span><span class="bt">숙소 3박 · JR East Hotel Mets Shibuya (12/21 자동결제)</span><span class="amt">¥129,177</span></label>
+      <label class="brow"><input type="checkbox" data-b="sky" data-g="fix" data-p="6800" checked><span class="bbox" aria-hidden="true"></span><span class="bt">시부야 스카이 2인 (12/25 15:40)</span><span class="amt">¥6,800</span></label>
+      <label class="brow"><input type="checkbox" data-b="dinner" data-g="fix" data-p="22000" checked><span class="bbox" aria-hidden="true"></span><span class="bt">OKANOUE 생일 디너 2인 (12/26 19:30)</span><span class="amt">¥22,000</span></label>
+      <label class="brow"><input type="checkbox" data-b="clinic" data-g="fix" data-p="64900" checked><span class="bbox" aria-hidden="true"></span><span class="bt">PIQUÉ CLINIC 진료·처방·증명서 예상</span><span class="amt">¥64,900</span></label>
+      <label class="brow"><input type="checkbox" data-b="transit" data-g="fix" data-p="14000" checked><span class="bbox" aria-hidden="true"></span><span class="bt">N'EX 왕복권 2인 + 시내 교통</span><span class="amt">¥14,000</span></label>
+    </div>
+    <div class="bgroup">
+      <h4 class="bhead">예상 식비<span class="bnote">하루 세 끼와 간식</span><b class="bsub-total" data-s="food">¥0</b></h4>
+      <label class="brow"><input type="checkbox" data-b="katsu" data-g="food" data-p="5500" checked><span class="bbox" aria-hidden="true"></span><span class="bt">12/24 돈카츠 아키라 2인</span><span class="amt">¥5,500</span></label>
+      <label class="brow"><input type="checkbox" data-b="meals" data-g="food" data-p="22000" checked><span class="bbox" aria-hidden="true"></span><span class="bt">12/25~27 모닝·일반식 2인</span><span class="amt">¥22,000</span></label>
+      <label class="brow"><input type="checkbox" data-b="cafe" data-g="food" data-p="8000" checked><span class="bbox" aria-hidden="true"></span><span class="bt">카페·디저트·간식·편의점</span><span class="amt">¥8,000</span></label>
+      <label class="brow"><input type="checkbox" data-b="sushi" data-g="food" data-p="22000"><span class="bbox" aria-hidden="true"></span><span class="bt">12/25 카키다 스시 오마카세 차액 (옵션)</span><span class="amt">¥22,000</span></label>
+    </div>
+    <div class="bgroup">
+      <h4 class="bhead">쇼핑 옵션<span class="bnote">선물·면세 쇼핑</span><b class="bsub-total" data-s="shop">¥0</b></h4>
+      <label class="brow"><input type="checkbox" data-b="porter" data-g="shop" data-p="101200" checked><span class="bbox" aria-hidden="true"></span><span class="bt">PORTER 탱커 3WAY 백</span><span class="amt">¥101,200</span></label>
+      <label class="brow"><input type="checkbox" data-b="beams" data-g="shop" data-p="44000"><span class="bbox" aria-hidden="true"></span><span class="bt">BEAMS PLUS 캐시미어 니트</span><span class="amt">¥44,000</span></label>
+      <label class="brow"><input type="checkbox" data-b="glasses" data-g="shop" data-p="50000"><span class="bbox" aria-hidden="true"></span><span class="bt">안경 프레임 (카네코·EYEVAN 예상)</span><span class="amt">¥50,000</span></label>
+      <label class="brow"><input type="checkbox" data-b="goods" data-g="shop" data-p="20000" checked><span class="bbox" aria-hidden="true"></span><span class="bt">유니클로·몽벨·무지·굿즈 소품</span><span class="amt">¥20,000</span></label>
+      <label class="brow"><input type="checkbox" data-b="clothes" data-g="shop" data-p="30000"><span class="bbox" aria-hidden="true"></span><span class="bt">의류·아우터 추가 쇼핑</span><span class="amt">¥30,000</span></label>
+    </div>
+    <div class="bsum">
+      <span class="lab">총예산</span>
+      <span class="big" id="bTotalKrw">약 0원</span>
+      <span class="sub" id="bBreak">현지 ¥0 · 항공·숙소 0원</span>
+    </div>
+    <p class="note" id="bHint">체크한 항목만 더한 예상치입니다. 실제 결제 금액과 다를 수 있습니다.</p>
+  </div>
+
+</section>
+
 </main>
 
 <footer>
   <div class="wrap">
     도쿄 트래블 키트 · 2026.12.24–27 — 남아 있는 여행 기록에서 확인된 내용만 담았습니다. 정리 기준 2026-11-17, 화면 갱신 2026-12-17.<br>
-    항공편명·좌석, 숙소 요금, N'EX 좌석 예약은 아직 기록이 없습니다. 사진과 지도는 파일에 직접 넣어 두어 인터넷 없이도 열립니다.
+    항공편명·좌석, N'EX 좌석 예약은 아직 기록이 없습니다. 경비 기본값은 항공 1,244,000원과 숙소 ¥129,177(12/21 자동결제)입니다. 사진과 지도는 파일에 직접 넣어 두어 인터넷 없이도 열립니다.
   </div>
 </footer>
 
@@ -2551,6 +2570,9 @@ body.opt-open{overflow:hidden}
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeMenu(); });
 
   /* ---------- hero pills ---------- */
+  document.querySelectorAll('[data-goto-tab]').forEach(function(b){
+    b.addEventListener('click', function(){ show(b.getAttribute('data-goto-tab'), true); });
+  });
   document.querySelectorAll('.hero-meta [data-jump]').forEach(function(c){
     c.addEventListener('click', function(){
       var tab = c.dataset.jump;
@@ -3748,7 +3770,7 @@ window.__kitReveal = function(){
 </script>
 <script>
 (function(){
-  var card = document.getElementById('budget');
+  var card = document.getElementById('budget-card');
   if(!card) return;
   var KEY = 'tokyo-kit-2026-budget';
   var RATE = 8.31; /* 원 per 1엔 (100엔 = 831원) */
@@ -3780,6 +3802,10 @@ window.__kitReveal = function(){
     var localKrw = Math.round(localJpy * RATE);
     document.getElementById('bTotalKrw').textContent = '약 ' + comma(sums.pre + localKrw) + '원';
     document.getElementById('bBreak').textContent = '현지 엔화 ¥' + comma(localJpy) + ' (약 ' + comma(localKrw) + '원) + 항공 ' + comma(sums.pre) + '원';
+    var mini = document.getElementById('bTotalKrwMini');
+    if(mini) mini.textContent = '약 ' + comma(sums.pre + localKrw) + '원';
+    var miniB = document.getElementById('bBreakMini');
+    if(miniB) miniB.textContent = '현지 엔화 ¥' + comma(localJpy) + ' (약 ' + comma(localKrw) + '원) + 항공 ' + comma(sums.pre) + '원';
     var picked = rows.filter(function(cb){ return cb.checked; }).length;
     document.getElementById('bHint').textContent = '체크한 ' + picked + '개 항목만 더한 예상치입니다. 항공은 직접 넣은 원화 금액이고, 실제 결제 금액과 다를 수 있습니다.';
   }
