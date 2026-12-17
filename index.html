@@ -568,18 +568,25 @@ body.opt-open{overflow:hidden}
 .bhead .bsub-total{font-size:11px;font-weight:700;color:#4E5A12;background:var(--lime-soft);border-radius:999px;padding:2px 8px;letter-spacing:0;font-variant-numeric:tabular-nums}
 .brow{display:flex;align-items:center;gap:11px;padding:10px 0;cursor:pointer}
 .brow + .brow{box-shadow:inset 0 1px 0 rgba(27,27,31,.055)}
-.brow input{position:absolute;opacity:0;width:0;height:0}
+.brow .bw{display:flex;align-items:center;gap:11px;flex:1;min-width:0;cursor:pointer}
+.brow input[type=checkbox]{position:absolute;opacity:0;width:0;height:0}
 .brow .bbox{flex:0 0 auto;width:22px;height:22px;border-radius:8px;background:rgba(27,27,31,.08);transition:background .18s}
-.brow input:checked + .bbox{background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232C3608' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.6l5.1 5.1L20 6.9'/%3E%3C/svg%3E") center/13px no-repeat}
+.brow input[type=checkbox]:checked + .bbox{background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232C3608' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.6l5.1 5.1L20 6.9'/%3E%3C/svg%3E") center/13px no-repeat}
 .brow .bt{flex:1;font-size:13.5px;color:var(--ink2);line-height:1.5;letter-spacing:-.008em}
 .brow .amt{font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
-.brow input:not(:checked) ~ .bt,.brow input:not(:checked) ~ .amt{color:var(--sub)}
-.brow input:not(:checked) ~ .amt{text-decoration:line-through;text-decoration-color:rgba(139,139,147,.55)}
-.brow input:focus-visible + .bbox{outline:2px solid var(--blue);outline-offset:2px}
-.bsum{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:20px;padding:16px 18px 15px;border-radius:20px;background:var(--blue-soft)}
+.brow input[type=checkbox]:not(:checked) ~ .bt,.brow input[type=checkbox]:not(:checked) ~ .amt{color:var(--sub)}
+.brow input[type=checkbox]:not(:checked) ~ .amt{text-decoration:line-through;text-decoration-color:rgba(139,139,147,.55)}
+.brow input[type=checkbox]:focus-visible + .bbox{outline:2px solid var(--blue);outline-offset:2px}
+.brow.off .krwin{opacity:.45}
+.krwin{display:flex;align-items:center;gap:5px;flex:0 0 auto;padding:6px 10px;border-radius:12px;background:rgba(27,27,31,.05)}
+.krwin input{width:96px;border:0;background:transparent;font:inherit;font-size:13px;font-weight:700;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums;appearance:textfield;-moz-appearance:textfield}
+.krwin input::-webkit-outer-spin-button,.krwin input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.krwin input:focus{outline:none}
+.krwin i{font-style:normal;font-size:12px;font-weight:600;color:var(--sub)}
+.bsum{display:flex;align-items:baseline;gap:6px 10px;flex-wrap:wrap;margin-top:20px;padding:16px 18px 15px;border-radius:20px;background:var(--blue-soft)}
 .bsum .lab{width:100%;font-size:10.5px;font-weight:700;letter-spacing:.22em;color:var(--blue);text-transform:uppercase}
-.bsum .yen{font-size:28px;font-weight:700;letter-spacing:-.025em;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.1}
-.bsum .krw{font-size:13.5px;font-weight:650;color:var(--blue)}
+.bsum .big{font-size:28px;font-weight:700;letter-spacing:-.025em;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.1}
+.bsum .sub{font-size:12.5px;font-weight:600;color:var(--blue)}
 </style>
 </head>
 <body>
@@ -770,7 +777,12 @@ body.opt-open{overflow:hidden}
 
   <div class="card" id="budget">
     <div class="top"><h3 class="title">💰 총예산 계산</h3><span class="pill">100엔 = 831원</span></div>
-    <p class="note" style="margin-top:2px">항목을 체크하면 아래 합계가 바로 바뀝니다. 체크 상태는 이 브라우저에 저장됩니다. 환율은 2026-12-17 기준 100엔 = 831원입니다.</p>
+    <p class="note" style="margin-top:2px">항목을 체크하고 금액을 넣으면 아래 총예산이 바로 바뀝니다. 체크 상태와 입력한 금액은 이 브라우저에 저장됩니다. 환율은 2026-12-17 기준 100엔 = 831원입니다.</p>
+    <div class="bgroup">
+      <h4 class="bhead">항공 · 숙박<span class="bnote">이미 결제한 원화 — 직접 입력</span><b class="bsub-total" data-s="pre">0원</b></h4>
+      <div class="brow"><label class="bw"><input type="checkbox" data-b="air" data-g="pre" data-krw="1" checked><span class="bbox" aria-hidden="true"></span><span class="bt">항공권 2인 (12/24–27 나리타)</span></label><span class="krwin"><input type="number" data-w="air" min="0" step="1000" inputmode="numeric" placeholder="0" aria-label="항공권 2인 (12/24–27 나리타) 원화 금액"><i>원</i></span></div>
+      <div class="brow"><label class="bw"><input type="checkbox" data-b="lodge" data-g="pre" data-krw="1" checked><span class="bbox" aria-hidden="true"></span><span class="bt">숙소 3박 (JR East Hotel Mets Shibuya)</span></label><span class="krwin"><input type="number" data-w="lodge" min="0" step="1000" inputmode="numeric" placeholder="0" aria-label="숙소 3박 (JR East Hotel Mets Shibuya) 원화 금액"><i>원</i></span></div>
+    </div>
     <div class="bgroup">
       <h4 class="bhead">고정비<span class="bnote">예약·진료처럼 이미 정해진 돈</span><b class="bsub-total" data-s="fix">¥0</b></h4>
       <label class="brow"><input type="checkbox" data-b="sky" data-g="fix" data-p="6800" checked><span class="bbox" aria-hidden="true"></span><span class="bt">시부야 스카이 2인 (12/25 15:40)</span><span class="amt">¥6,800</span></label>
@@ -795,8 +807,8 @@ body.opt-open{overflow:hidden}
     </div>
     <div class="bsum">
       <span class="lab">총예산</span>
-      <span class="yen" id="bTotalYen">¥0</span>
-      <span class="krw" id="bTotalKrw">약 0원</span>
+      <span class="big" id="bTotalKrw">약 0원</span>
+      <span class="sub" id="bBreak">현지 ¥0 · 항공·숙소 0원</span>
     </div>
     <p class="note" id="bHint">체크한 항목만 더한 예상치입니다. 실제 결제 금액과 다를 수 있습니다.</p>
   </div>
@@ -3766,35 +3778,61 @@ window.__kitReveal = function(){
   if(!card) return;
   var KEY = 'tokyo-kit-2026-budget';
   var RATE = 8.31; /* 원 per 1엔 (100엔 = 831원) */
-  var rows = Array.prototype.slice.call(card.querySelectorAll('.brow input'));
+  var rows = Array.prototype.slice.call(card.querySelectorAll('.brow input[type=checkbox]'));
+  var nums = Array.prototype.slice.call(card.querySelectorAll('.krwin input'));
   if(!rows.length) return;
   var saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e){ saved = {}; }
+
+  function comma(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
+  function calc(){
+    var sums = {pre:0, fix:0, food:0, shop:0};
+    rows.forEach(function(cb){
+      if(!cb.checked) return;
+      var g = cb.getAttribute('data-g');
+      if(g === 'pre'){
+        var field = card.querySelector('.krwin input[data-w="' + cb.getAttribute('data-b') + '"]');
+        sums.pre += Number(field && field.value ? field.value : 0);
+      } else {
+        sums[g] = (sums[g] || 0) + Number(cb.getAttribute('data-p') || 0);
+      }
+    });
+    Array.prototype.forEach.call(card.querySelectorAll('.bsub-total'), function(el){
+      var k = el.getAttribute('data-s'), v = sums[k] || 0;
+      el.textContent = (k === 'pre') ? comma(v) + '원' : '¥' + comma(v);
+    });
+    var localJpy = sums.fix + sums.food + sums.shop;
+    var localKrw = Math.round(localJpy * RATE);
+    document.getElementById('bTotalKrw').textContent = '약 ' + comma(sums.pre + localKrw) + '원';
+    document.getElementById('bBreak').textContent = '현지 엔화 ¥' + comma(localJpy) + ' (약 ' + comma(localKrw) + '원) + 항공·숙소 ' + comma(sums.pre) + '원';
+    var picked = rows.filter(function(cb){ return cb.checked; }).length;
+    document.getElementById('bHint').textContent = '체크한 ' + picked + '개 항목만 더한 예상치입니다. 항공·숙소는 직접 넣은 원화 금액이고, 실제 결제 금액과 다를 수 있습니다.';
+  }
+
   rows.forEach(function(cb){
-    if(Object.prototype.hasOwnProperty.call(saved, cb.getAttribute('data-b'))) cb.checked = !!saved[cb.getAttribute('data-b')];
+    var key = cb.getAttribute('data-b');
+    if(Object.prototype.hasOwnProperty.call(saved, key)) cb.checked = !!saved[key];
+    var row = cb.closest('.brow');
+    if(row){ row.classList.toggle('off', !cb.checked); }
     cb.addEventListener('change', function(){
-      saved[cb.getAttribute('data-b')] = cb.checked;
+      saved[key] = cb.checked;
+      if(row){ row.classList.toggle('off', !cb.checked); }
       try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e){}
       calc();
     });
   });
-  function comma(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
-  function calc(){
-    var sums = {fix:0, food:0, shop:0};
-    rows.forEach(function(cb){
-      if(!cb.checked) return;
-      var g = cb.getAttribute('data-g');
-      sums[g] = (sums[g] || 0) + Number(cb.getAttribute('data-p') || 0);
+
+  nums.forEach(function(inp){
+    var key = inp.getAttribute('data-w') + 'Amt';
+    if(saved[key] !== undefined && saved[key] !== null) inp.value = saved[key];
+    inp.addEventListener('input', function(){
+      saved[key] = inp.value;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e){}
+      calc();
     });
-    Array.prototype.forEach.call(card.querySelectorAll('.bsub-total'), function(el){
-      el.textContent = '¥' + comma(sums[el.getAttribute('data-s')] || 0);
-    });
-    var total = sums.fix + sums.food + sums.shop;
-    document.getElementById('bTotalYen').textContent = '¥' + comma(total);
-    document.getElementById('bTotalKrw').textContent = '약 ' + comma(Math.round(total * RATE)) + '원';
-    var picked = rows.filter(function(cb){ return cb.checked; }).length;
-    document.getElementById('bHint').textContent = '체크한 ' + picked + '개 항목만 더한 예상치입니다. 실제 결제 금액과 다를 수 있습니다.';
-  }
+  });
+
   calc();
 })();
 </script>
